@@ -1,0 +1,360 @@
+/**
+ * HOXBOX CHARACTER PRESENCE STYLES
+ * AAA Quality Animations
+ */
+
+/* Base Character Presence */
+.character-presence {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Size Variants */
+.character-sm {
+  width: 60px;
+  height: 60px;
+}
+
+.character-md {
+  width: 100px;
+  height: 100px;
+}
+
+.character-lg {
+  width: 180px;
+  height: 180px;
+}
+
+.character-xl {
+  width: 280px;
+  height: 280px;
+}
+
+/* Position Variants */
+.character-floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+.character-fixed {
+  position: fixed;
+}
+
+.character-inline {
+  display: inline-flex;
+}
+
+/* Universe Themes */
+.universe-boy {
+  --universe-primary: #00D4FF;
+  --universe-secondary: #0088FF;
+  --universe-glow: rgba(0, 212, 255, 0.6);
+}
+
+.universe-girl {
+  --universe-primary: #FFB7C5;
+  --universe-secondary: #FF69B4;
+  --universe-glow: rgba(255, 183, 197, 0.6);
+}
+
+.universe-femboy {
+  --universe-primary: #B388FF;
+  --universe-secondary: #7C4DFF;
+  --universe-glow: rgba(179, 136, 255, 0.6);
+}
+
+/* Layers */
+.character-aura-layer {
+  position: absolute;
+  inset: -50%;
+  z-index: 0;
+}
+
+.character-particle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.character-image-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+/* Character Image */
+.character-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px var(--universe-glow));
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Glow Effect */
+.character-glow-effect {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse at center, var(--universe-glow) 0%, transparent 60%);
+  filter: blur(30px);
+  opacity: 0.5;
+  z-index: -1;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Shadow */
+.character-shadow {
+  position: absolute;
+  bottom: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: shadowPulse 3s ease-in-out infinite;
+}
+
+/* Name Badge */
+.character-name-badge {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--universe-primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px var(--universe-glow);
+  z-index: 10;
+}
+
+.character-name {
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Expression Overlay */
+.character-expression-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+  background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 50%);
+}
+
+/* Emotion States */
+.emotion-idle .character-image {
+  animation: idleBreathing 3s ease-in-out infinite;
+}
+
+.emotion-celebration .character-image {
+  animation: celebrationBounce 0.5s ease-out;
+}
+
+.emotion-victory .character-image {
+  animation: victoryPose 0.8s ease-out;
+}
+
+.emotion-thoughtful .character-image {
+  animation: thoughtfulSway 2s ease-in-out infinite;
+}
+
+.emotion-welcome .character-image {
+  animation: welcomeWave 1s ease-out;
+}
+
+.emotion-goodbye .character-image {
+  animation: goodbyeWave 1s ease-out;
+}
+
+/* Hover State */
+.character-presence.hovered .character-image {
+  transform: scale(1.1);
+  filter: drop-shadow(0 15px 40px var(--universe-glow)) brightness(1.1);
+}
+
+.character-presence.hovered .character-glow-effect {
+  opacity: 0.8;
+  animation: glowPulse 1s ease-in-out infinite;
+}
+
+/* Pressed State */
+.character-presence.pressed .character-image {
+  transform: scale(0.95);
+  filter: drop-shadow(0 5px 20px var(--universe-glow)) brightness(0.9);
+}
+
+/* Entry Animation */
+.character-presence.entering {
+  opacity: 0;
+  transform: scale(0.5) translateY(50px);
+}
+
+.character-presence.entering.visible {
+  animation: characterEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.universe-boy.entering.visible {
+  animation-name: boyEntrance;
+}
+
+.universe-girl.entering.visible {
+  animation-name: girlEntrance;
+}
+
+.universe-femboy.entering.visible {
+  animation-name: femboyEntrance;
+}
+
+/* Exit Animation */
+.character-presence.exiting {
+  animation: characterExit 0.6s ease-in forwards;
+}
+
+/* Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.4; }
+  50% { transform: translateX(-50%) scaleX(0.8); opacity: 0.2; }
+}
+
+@keyframes idleBreathing {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes celebrationBounce {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2) rotate(-5deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+  75% { transform: scale(1.15) rotate(-3deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes victoryPose {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3) translateY(-20px); }
+  50% { transform: scale(1.2) translateY(-10px) rotate(5deg); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes thoughtfulSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes welcomeWave {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(20deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes goodbyeWave {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(50px); opacity: 0; }
+}
+
+@keyframes characterEntrance {
+  0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+  60% { opacity: 1; transform: scale(1.1) translateY(-10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes boyEntrance {
+  0% { opacity: 0; transform: scale(0.3) translateY(100px); filter: brightness(3); }
+  50% { filter: brightness(2); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes girlEntrance {
+  0% { opacity: 0; transform: scale(0.5) translateY(80px); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes femboyEntrance {
+  0% { opacity: 0; transform: scale(0.8) translateX(-50px); filter: blur(10px); }
+  30% { filter: blur(5px); }
+  60% { filter: blur(2px); }
+  100% { opacity: 1; transform: scale(1) translateX(0); filter: blur(0); }
+}
+
+@keyframes characterExit {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-50px); }
+}
+
+/* Floating Character Container */
+.floating-character-container {
+  position: fixed;
+  bottom: 20%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.floating-character-container.left {
+  left: 20px;
+}
+
+.floating-character-container.right {
+  right: 20px;
+}
+
+/* Character Reaction */
+.character-reaction {
+  position: fixed;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 2000;
+  animation: reactionPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reaction-bubble {
+  background: white;
+  padding: 10px 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  max-width: 200px;
+}
+
+.reaction-message {
+  font-size: 14px;
+  color: #333;
+}
+
+@keyframes reactionPopIn {
+  0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .character-lg { width: 120px; height: 120px; }
+  .character-xl { width: 200px; height: 200px; }
+  
+  .floating-character-container {
+    display: none;
+  }
+}

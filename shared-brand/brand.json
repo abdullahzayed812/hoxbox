@@ -1,0 +1,30 @@
+{
+  "name": "HOXBOX",
+  "tagline": "Premium Micro-Drama Streaming",
+  "version": "1.0.0",
+  "colors": {
+    "primary": "#E50914",
+    "background": "#0a0a0a",
+    "surface": "#111111",
+    "surfaceElevated": "#1a1a1a",
+    "worlds": {
+      "classic": { "accent": "#E50914", "bg": "#1a0000" },
+      "boy":     { "accent": "#00BFFF", "bg": "#001a2e" },
+      "girl":    { "accent": "#FFD700", "bg": "#1a1600" },
+      "femboy":  { "accent": "#FF69B4", "bg": "#1a0014" }
+    }
+  },
+  "typography": {
+    "primaryFont": "Inter",
+    "displayFont": "Arial Black",
+    "monoFont": "JetBrains Mono"
+  },
+  "motion": {
+    "durationFast": "150ms",
+    "durationNormal": "300ms",
+    "durationSlow": "600ms",
+    "easeOut": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "easeIn": "cubic-bezier(0.4, 0, 1, 1)",
+    "easeInOut": "cubic-bezier(0.4, 0, 0.2, 1)"
+  }
+}

@@ -1,0 +1,374 @@
+/**
+ * HOXBOX CHARACTER ANIMATIONS CSS
+ * AAA Quality Animations
+ */
+
+/* Base Animation Container */
+.character-animations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ==================== */
+/* BOY UNIVERSE ANIMS   */
+/* ==================== */
+
+.boy-animations .electric-arcs {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0.8;
+}
+
+.boy-animations .arc {
+  fill: none;
+  stroke: #00D4FF;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: url(#electricGlow);
+  animation: arcFlash 0.5s ease-out infinite;
+}
+
+.boy-animations .arc-1 { animation-delay: 0s; }
+.boy-animations .arc-2 { animation-delay: 0.15s; }
+.boy-animations .arc-3 { animation-delay: 0.3s; }
+
+@keyframes arcFlash {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.boy-animations .energy-pulse {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #00D4FF;
+  animation: energyPulse 2s ease-out infinite;
+}
+
+.boy-animations .pulse-1 {
+  width: 100px; height: 100px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 0s;
+}
+
+.boy-animations .pulse-2 {
+  width: 150px; height: 150px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 0.5s;
+}
+
+.boy-animations .pulse-3 {
+  width: 200px; height: 200px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 1s;
+}
+
+@keyframes energyPulse {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+.boy-animations .lightning {
+  position: absolute;
+  width: 3px;
+  height: 50px;
+  background: linear-gradient(to bottom, #00D4FF, transparent);
+  animation: lightningStrike 0.3s ease-out infinite;
+}
+
+.boy-animations .lightning-1 { left: 20%; top: 10%; animation-delay: 0s; }
+.boy-animations .lightning-2 { left: 50%; top: 5%; animation-delay: 0.1s; transform: rotate(15deg); }
+.boy-animations .lightning-3 { left: 80%; top: 15%; animation-delay: 0.2s; transform: rotate(-10deg); }
+
+@keyframes lightningStrike {
+  0% { opacity: 0; transform: translateY(-20px) scaleY(0.5); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(20px) scaleY(0.5); }
+}
+
+/* ==================== */
+/* GIRL UNIVERSE ANIMS  */
+/* ==================== */
+
+.girl-animations .sakura-container {
+  position: absolute;
+  inset: 0;
+}
+
+.girl-animations .sakura-petal {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #FFB7C5;
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.8;
+  animation: sakuraFall 8s linear infinite;
+}
+
+.girl-animations .petal-1 { left: 10%; animation-delay: 0s; animation-duration: 7s; }
+.girl-animations .petal-2 { left: 20%; animation-delay: 1s; animation-duration: 8s; }
+.girl-animations .petal-3 { left: 30%; animation-delay: 2s; animation-duration: 6s; }
+.girl-animations .petal-4 { left: 40%; animation-delay: 0.5s; animation-duration: 9s; }
+.girl-animations .petal-5 { left: 50%; animation-delay: 1.5s; animation-duration: 7s; }
+.girl-animations .petal-6 { left: 60%; animation-delay: 3s; animation-duration: 8s; }
+.girl-animations .petal-7 { left: 70%; animation-delay: 0.8s; animation-duration: 6s; }
+.girl-animations .petal-8 { left: 80%; animation-delay: 2.2s; animation-duration: 9s; }
+.girl-animations .petal-9 { left: 90%; animation-delay: 1.2s; animation-duration: 7s; }
+.girl-animations .petal-10 { left: 15%; animation-delay: 2.8s; animation-duration: 8s; }
+.girl-animations .petal-11 { left: 45%; animation-delay: 0.3s; animation-duration: 6s; }
+.girl-animations .petal-12 { left: 75%; animation-delay: 1.8s; animation-duration: 9s; }
+
+@keyframes sakuraFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.girl-animations .sparkle {
+  position: absolute;
+  font-size: 16px;
+  animation: sparkleFloat 3s ease-in-out infinite;
+}
+
+.girl-animations .sparkle-1 { top: 20%; left: 15%; animation-delay: 0s; }
+.girl-animations .sparkle-2 { top: 30%; left: 85%; animation-delay: 0.5s; }
+.girl-animations .sparkle-3 { top: 50%; left: 10%; animation-delay: 1s; }
+.girl-animations .sparkle-4 { top: 60%; left: 90%; animation-delay: 1.5s; }
+.girl-animations .sparkle-5 { top: 70%; left: 25%; animation-delay: 2s; }
+.girl-animations .sparkle-6 { top: 40%; left: 70%; animation-delay: 0.3s; }
+.girl-animations .sparkle-7 { top: 80%; left: 60%; animation-delay: 0.8s; }
+.girl-animations .sparkle-8 { top: 25%; left: 50%; animation-delay: 1.3s; }
+
+@keyframes sparkleFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+}
+
+.girl-animations .ribbon {
+  position: absolute;
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #FFB7C5, transparent);
+  border-radius: 5px;
+  animation: ribbonWave 4s ease-in-out infinite;
+}
+
+.girl-animations .ribbon-1 { top: 20%; left: -100px; animation-delay: 0s; }
+.girl-animations .ribbon-2 { top: 50%; left: -100px; animation-delay: 1s; }
+.girl-animations .ribbon-3 { top: 80%; left: -100px; animation-delay: 2s; }
+
+@keyframes ribbonWave {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(calc(100vw + 100px)) rotate(5deg); }
+  50% { transform: translateX(calc(100vw + 100px)) rotate(0deg); }
+  75% { transform: translateX(0) rotate(-5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.girl-animations .floating-heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatHeart 4s ease-in-out infinite;
+}
+
+.girl-animations .heart-1 { bottom: 10%; left: 20%; animation-delay: 0s; }
+.girl-animations .heart-2 { bottom: 30%; left: 80%; animation-delay: 0.5s; }
+.girl-animations .heart-3 { bottom: 50%; left: 15%; animation-delay: 1s; }
+.girl-animations .heart-4 { bottom: 20%; left: 60%; animation-delay: 1.5s; }
+.girl-animations .heart-5 { bottom: 40%; left: 40%; animation-delay: 2s; }
+
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+}
+
+/* ==================== */
+/* FEMBOY UNIVERSE ANIMS */
+/* ==================== */
+
+.femboy-animations .paw-container {
+  position: absolute;
+  inset: 0;
+}
+
+.femboy-animations .neon-paw {
+  position: absolute;
+  font-size: 24px;
+  animation: pawBounce 2s ease-in-out infinite;
+  text-shadow: 0 0 10px #B388FF, 0 0 20px #B388FF;
+}
+
+.femboy-animations .paw-1 { top: 20%; left: 10%; animation-delay: 0s; }
+.femboy-animations .paw-2 { top: 40%; left: 85%; animation-delay: 0.5s; }
+.femboy-animations .paw-3 { top: 60%; left: 15%; animation-delay: 1s; }
+.femboy-animations .paw-4 { top: 80%; left: 75%; animation-delay: 1.5s; }
+
+@keyframes pawBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(10deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(-10deg); }
+}
+
+.femboy-animations .cyber-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #B388FF;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #B388FF;
+  animation: cyberFloat 3s linear infinite;
+}
+
+.femboy-animations .particle-1 { top: 15%; left: 25%; animation-delay: 0s; }
+.femboy-animations .particle-2 { top: 35%; left: 75%; animation-delay: 0.2s; }
+.femboy-animations .particle-3 { top: 55%; left: 20%; animation-delay: 0.4s; }
+.femboy-animations .particle-4 { top: 75%; left: 65%; animation-delay: 0.6s; }
+.femboy-animations .particle-5 { top: 25%; left: 50%; animation-delay: 0.8s; }
+.femboy-animations .particle-6 { top: 45%; left: 30%; animation-delay: 1s; }
+.femboy-animations .particle-7 { top: 65%; left: 80%; animation-delay: 1.2s; }
+.femboy-animations .particle-8 { top: 85%; left: 40%; animation-delay: 1.4s; }
+.femboy-animations .particle-9 { top: 10%; left: 60%; animation-delay: 1.6s; }
+.femboy-animations .particle-10 { top: 50%; left: 90%; animation-delay: 1.8s; }
+.femboy-animations .particle-11 { top: 70%; left: 10%; animation-delay: 2s; }
+.femboy-animations .particle-12 { top: 30%; left: 45%; animation-delay: 0.1s; }
+.femboy-animations .particle-13 { top: 55%; left: 55%; animation-delay: 0.3s; }
+.femboy-animations .particle-14 { top: 80%; left: 25%; animation-delay: 0.5s; }
+.femboy-animations .particle-15 { top: 20%; left: 85%; animation-delay: 0.7s; }
+
+@keyframes cyberFloat {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(100px, -100px); opacity: 0; }
+}
+
+.femboy-animations .glitch {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #B388FF, #7C4DFF);
+  animation: glitchEffect 2s infinite;
+}
+
+.femboy-animations .glitch-1 {
+  top: 20%; left: 30%;
+  animation-delay: 0s;
+}
+
+.femboy-animations .glitch-2 {
+  top: 50%; left: 60%;
+  animation-delay: 0.3s;
+  transform: rotate(45deg);
+}
+
+.femboy-animations .glitch-3 {
+  top: 70%; left: 20%;
+  animation-delay: 0.6s;
+  transform: rotate(-30deg);
+}
+
+@keyframes glitchEffect {
+  0%, 100% { 
+    opacity: 0.3; 
+    transform: translate(0, 0) skewX(0deg);
+    filter: hue-rotate(0deg);
+  }
+  20% { 
+    opacity: 0.8; 
+    transform: translate(-5px, 5px) skewX(5deg);
+    filter: hue-rotate(90deg);
+  }
+  40% { 
+    opacity: 0.4; 
+    transform: translate(5px, -5px) skewX(-5deg);
+    filter: hue-rotate(180deg);
+  }
+  60% { 
+    opacity: 0.9; 
+    transform: translate(-3px, 3px) skewX(3deg);
+    filter: hue-rotate(270deg);
+  }
+  80% { 
+    opacity: 0.5; 
+    transform: translate(3px, -3px) skewX(-3deg);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.femboy-animations .cat-tail {
+  position: absolute;
+  bottom: 0;
+  right: -20px;
+  width: 60px;
+  height: 20px;
+  background: linear-gradient(90deg, #B388FF, transparent);
+  border-radius: 0 20px 20px 0;
+  animation: tailWag 0.5s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.femboy-animations .symbol-container {
+  position: absolute;
+  inset: 0;
+}
+
+.femboy-animations .symbol {
+  position: absolute;
+  font-size: 24px;
+  color: #B388FF;
+  text-shadow: 0 0 10px #B388FF;
+  animation: symbolPulse 2s ease-in-out infinite;
+}
+
+.femboy-animations .symbol:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
+.femboy-animations .symbol:nth-child(2) { top: 60%; left: 75%; animation-delay: 0.7s; }
+.femboy-animations .symbol:nth-child(3) { top: 80%; left: 45%; animation-delay: 1.4s; }
+
+@keyframes symbolPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Emotion-specific animations */
+.emotion-celebration .character-animations {
+  animation: celebrationBurst 0.5s ease-out;
+}
+
+.emotion-victory .character-animations {
+  animation: victoryGlow 0.8s ease-out;
+}
+
+.emotion-welcome .character-animations {
+  animation: welcomeWave 1s ease-out;
+}
+
+@keyframes celebrationBurst {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes victoryGlow {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.5) drop-shadow(0 0 30px var(--universe-primary)); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes welcomeWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+}

@@ -1,0 +1,35 @@
+# HOXBOX - robots.txt
+# https://hoxbox.app/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hoxbox.app/sitemap.xml
+
+# Disallow
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /profile/
+Disallow: /search?q=*
+
+# Allow important pages
+Allow: /
+Allow: /drama/
+Allow: /categories/
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /privacy
+Allow: /terms
+
+# Crawl delay (optional)
+Crawl-delay: 1
+
+# Sitemap locations for different content types
+User-agent: *
+Sitemap: https://hoxbox.app/sitemap.xml
+Sitemap: https://hoxbox.app/sitemap-dramas.xml
+Sitemap: https://hoxbox.app/sitemap-categories.xml

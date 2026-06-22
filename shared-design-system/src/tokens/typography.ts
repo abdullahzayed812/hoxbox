@@ -1,0 +1,42 @@
+export const typography = {
+  fonts: {
+    title:   "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+    display: "Arial Black, Impact, sans-serif",
+    mono:    "JetBrains Mono, Fira Code, monospace",
+  },
+  sizes: {
+    "2xs": "10px",
+    xs:    "11px",
+    sm:    "12px",
+    base:  "14px",
+    md:    "15px",
+    lg:    "16px",
+    xl:    "18px",
+    "2xl": "20px",
+    "3xl": "24px",
+    "4xl": "28px",
+    "5xl": "32px",
+    "6xl": "40px",
+  },
+  weights: {
+    normal:   400,
+    medium:   500,
+    semibold: 600,
+    bold:     700,
+    extrabold:800,
+    black:    900,
+  },
+  lineHeights: {
+    tight:  1.1,
+    snug:   1.25,
+    normal: 1.5,
+    relaxed:1.75,
+  },
+  letterSpacings: {
+    tight:  "-0.05em",
+    normal: "0em",
+    wide:   "0.05em",
+    wider:  "0.1em",
+    widest: "0.2em",
+  },
+} as const;

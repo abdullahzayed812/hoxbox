@@ -1,0 +1,33 @@
+name: Dashboard CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+    paths: ["dashboard/**"]
+  pull_request:
+    branches: [main]
+    paths: ["dashboard/**"]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm" }
+      - run: npm ci
+        working-directory: dashboard
+      - run: npm run typecheck
+        working-directory: dashboard
+      - run: npm run build
+        working-directory: dashboard
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+      - name: Docker Build & Push
+        if: github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v5
+        with:
+          context: dashboard
+          push: true
+          tags: hoxbox/dashboard:${{ github.sha }}
+          build-args: VITE_API_URL=${{ vars.VITE_API_URL }}

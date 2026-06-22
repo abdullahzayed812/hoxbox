@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOXBOX - عالم الأنمي الحي 🎌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&family=Comfortaa:wght@400;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Boy World - Cyber Tech */
+            --boy-primary: #2563EB;
+            --boy-secondary: #1E40AF;
+            --boy-accent: #00D4FF;
+            --boy-bg: #0A0F1C;
+            --boy-surface: #0F172A;
+            --boy-glow: rgba(37, 99, 235, 0.8);
+            
+            /* Girl World - Kawaii */
+            --girl-primary: #EC4899;
+            --girl-secondary: #DB2777;
+            --girl-accent: #FF69B4;
+            --girl-bg: #FFF5F7;
+            --girl-surface: #FECDD3;
+            
+            /* Femboy World - Anime Neko */
+            --femboy-primary: #8B5CF6;
+            --femboy-secondary: #7C3AED;
+            --femboy-accent: #C084FC;
+            --femboy-bg: #0F0A1F;
+            --femboy-surface: #1E1B4B;
+            --femboy-glow: rgba(139, 92, 246, 0.7);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #0A0A1A;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           PARTICLE SYSTEMS
+           ═══════════════════════════════════════════════════════════ */
+        
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           LOADING SCREEN
+           ═══════════════════════════════════════════════════════════ */
+        
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a1a3e 0%, #0a0a1a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loading-character {
+            font-size: 120px;
+            animation: characterPulse 1.5s infinite;
+        }
+        
+        @keyframes characterPulse {
+            0%, 100% { transform: scale(1) rotate(-5deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        .loading-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            margin-top: 20px;
+            background: linear-gradient(90deg, var(--boy-accent), var(--femboy-primary), var(--girl-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(139, 92, 246, 1)); }
+        }
+        
+        .loading-bar {
+            width: 400px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--boy-accent), var(--femboy-primary), var(--girl-primary));
+            animation: loadProgress 3s ease-in-out infinite;
+            border-radius: 3px;
+        }
+        
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        
+        .loading-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           NAVIGATION
+           ═══════════════════════════════════════════════════════════ */
+        
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10,10,26,0.95) 0%, transparent 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--boy-accent), var(--femboy-primary), var(--girl-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #fff;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--boy-accent), var(--femboy-primary));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .world-selector {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .world-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .world-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px;
+            right: -2px; bottom: -2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--boy-accent), var(--femboy-primary), var(--girl-primary));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .world-btn.active::before { opacity: 1; }
+        .world-btn:hover::before { opacity: 0.5; }
+        
+        .world-btn.boy { background: var(--boy-bg); }
+        .world-btn.girl { background: var(--girl-surface); }
+        .world-btn.femboy { background: var(--femboy-bg); }
+        
+        /* ═══════════════════════════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════════════════════════ */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero-character {
+            font-size: 200px;
+            animation: heroFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 50px rgba(139, 92, 246, 0.5));
+        }
+        
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-30px) rotate(3deg); }
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            margin: 30px 0;
+            background: linear-gradient(90deg, var(--boy-accent), #fff, var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 3s infinite;
+        }
+        
+        @keyframes titleShine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           BUTTONS - ALL 8 STATES
+           ═══════════════════════════════════════════════════════════ */
+        
+        .btn {
+            padding: 16px 40px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            font-family: inherit;
+        }
+        
+        /* Primary Button */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--femboy-primary), var(--femboy-secondary));
+            color: #fff;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.6);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* Secondary Button */
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--femboy-primary);
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Loading State */
+        .btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* Disabled State */
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Success State */
+        .btn.success {
+            background: linear-gradient(135deg, #22C55E, #16A34A);
+            box-shadow: 0 10px 40px rgba(34, 197, 94, 0.4);
+        }
+        
+        /* Error State */
+        .btn.error {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           WORLD SECTIONS
+           ═══════════════════════════════════════════════════════════ */
+        
+        .world-section {
+            min-height: 100vh;
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .world-section.boy {
+            background: linear-gradient(180deg, var(--boy-bg) 0%, #0F172A 100%);
+        }
+        
+        .world-section.girl {
+            background: linear-gradient(180deg, var(--girl-bg) 0%, #FFE4EC 100%);
+            color: #831843;
+        }
+        
+        .world-section.femboy {
+            background: linear-gradient(180deg, var(--femboy-bg) 0%, #1E1B4B 100%);
+        }
+        
+        .world-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .world-badge {
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .boy .world-badge {
+            background: linear-gradient(90deg, var(--boy-primary), var(--boy-accent));
+            color: #fff;
+        }
+        
+        .girl .world-badge {
+            background: linear-gradient(90deg, var(--girl-primary), var(--girl-accent));
+            color: #fff;
+        }
+        
+        .femboy .world-badge {
+            background: linear-gradient(90deg, var(--femboy-primary), var(--femboy-accent));
+            color: #fff;
+        }
+        
+        .world-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        
+        .boy .world-title {
+            color: var(--boy-accent);
+            text-shadow: 0 0 60px var(--boy-glow);
+        }
+        
+        .girl .world-title {
+            font-family: 'Comfortaa', cursive;
+            color: var(--girl-primary);
+            text-shadow: 0 0 60px rgba(236, 72, 153, 0.5);
+        }
+        
+        .femboy .world-title {
+            color: var(--femboy-accent);
+            text-shadow: 0 0 60px var(--femboy-glow);
+        }
+        
+        .world-description {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           SCREEN SHOWCASE
+           ═══════════════════════════════════════════════════════════ */
+        
+        .screen-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .screen-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+        }
+        
+        .screen-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(139, 92, 246, 0.3);
+        }
+        
+        .screen-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--femboy-primary), var(--girl-primary), var(--boy-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s;
+        }
+        
+        .screen-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .screen-preview {
+            width: 100%;
+            height: 300px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screen-preview::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .screen-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .screen-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 6px 16px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           BEFORE/AFTER INTERACTIONS
+           ═══════════════════════════════════════════════════════════ */
+        
+        .interaction-demo {
+            max-width: 1000px;
+            margin: 80px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .interaction-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .interaction-label {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .interaction-label.before {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+        
+        .interaction-label.after {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22C55E;
+        }
+        
+        .interaction-preview {
+            width: 100%;
+            height: 250px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .interaction-preview.animate {
+            animation: interactionPulse 2s infinite;
+        }
+        
+        @keyframes interactionPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .interaction-desc {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           PREMIUM CARDS - DISCORD/ZENLESS STYLE
+           ═══════════════════════════════════════════════════════════ */
+        
+        .premium-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.3),
+                0 0 100px rgba(139, 92, 246, 0.2);
+        }
+        
+        .premium-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        
+        .premium-card:hover::after {
+            opacity: 1;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           VIDEO EXPERIENCE
+           ═══════════════════════════════════════════════════════════ */
+        
+        .video-section {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 100%);
+            padding: 100px 40px;
+            text-align: center;
+        }
+        
+        .video-player-mock {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/9;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+        
+        .video-player-mock::before {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: #fff;
+            opacity: 0.8;
+            animation: playPulse 2s infinite;
+        }
+        
+        @keyframes playPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+        
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        }
+        
+        .video-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: right;
+        }
+        
+        .video-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .video-progress-fill {
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--femboy-primary), var(--girl-primary));
+            border-radius: 3px;
+            animation: progressAnim 10s linear infinite;
+        }
+        
+        @keyframes progressAnim {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           STORE EXPERIENCE
+           ═══════════════════════════════════════════════════════════ */
+        
+        .store-section {
+            padding: 100px 40px;
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+        
+        .store-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        
+        .store-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .store-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--femboy-primary), transparent 30%);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .store-item:hover::before {
+            opacity: 0.3;
+        }
+        
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .store-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .store-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .store-price {
+            font-size: 24px;
+            font-weight: 900;
+            color: #FFD700;
+        }
+        
+        .store-price-old {
+            font-size: 16px;
+            color: rgba(255,255,255,0.4);
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════ */
+        
+        .footer {
+            padding: 80px 40px;
+            background: #050510;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--boy-accent), var(--femboy-primary), var(--girl-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #fff;
+        }
+        
+        .footer-copyright {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           SCROLL ANIMATIONS
+           ═══════════════════════════════════════════════════════════ */
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════════════════ */
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 42px; }
+            .world-title { font-size: 42px; }
+            .nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .interaction-demo { grid-template-columns: 1fr; }
+            .screen-showcase { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-character">🎌</div>
+        <div class="loading-title">HOXBOX</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <div class="loading-text">جاري تحميل عالم الأنمي...</div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">HOXBOX</a>
+        <ul class="nav-links">
+            <li><a href="#boy-world">عالم البوي</a></li>
+            <li><a href="#girl-world">عالم الجيرل</a></li>
+            <li><a href="#femboy-world">عالم الفيمبوي</a></li>
+            <li><a href="#video-experience">تجربة الفيديو</a></li>
+            <li><a href="#store">المتجر</a></li>
+        </ul>
+        <div class="world-selector">
+            <button class="world-btn boy active" data-world="boy" title="عالم البوي">⚡</button>
+            <button class="world-btn girl" data-world="girl" title="عالم الجيرل">🌸</button>
+            <button class="world-btn femboy" data-world="femboy" title="عالم الفيمبوي">🐱</button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-character">🎌</div>
+        <h1 class="hero-title">HOXBOX</h1>
+        <p class="hero-subtitle">
+            ادخل عالم الأنمي الحي - ثلاث عوالم فريدة من نوعها
+            <br>Boy • Girl • Femboy
+        </p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary">🚀 ابدأ المغامرة</button>
+            <button class="btn btn-secondary">🎬 شاهد العرض</button>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         BOY WORLD - CYBER ZONE
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="world-section boy" id="boy-world">
+        <div class="world-header fade-in">
+            <span class="world-badge">⚡ CYBER ZONE</span>
+            <h2 class="world-title">BOY WORLD</h2>
+            <p class="world-description">
+                عالم التقنية السيبرانية - طاقة نيون زرقاء، كهرباء، وسرعة خارقة
+                <br>مستوحى من Zenless Zone Zero و Blue Archive
+            </p>
+        </div>
+        
+        <div class="screen-showcase">
+            <!-- Splash Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0A0F1C, #1E40AF);">
+                    ⚡🦸
+                </div>
+                <h3 class="screen-name">شاشة البداية</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Splash Screen -Energy Awakening</p>
+                <div class="screen-tags">
+                    <span class="tag">⚡ طاقة نيون</span>
+                    <span class="tag">🦸 بطل سيبراني</span>
+                    <span class="tag">🔵 ازرق</span>
+                </div>
+            </div>
+            
+            <!-- Login Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F172A, #2563EB);">
+                    🔐⚡
+                </div>
+                <h3 class="screen-name">تسجيل الدخول</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Login Screen - Hero Entry</p>
+                <div class="screen-tags">
+                    <span class="tag">🔐 امان</span>
+                    <span class="tag">⚡ سرعة</span>
+                    <span class="tag">🎮 العاب</span>
+                </div>
+            </div>
+            
+            <!-- Register Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E40AF, #00D4FF);">
+                    📝⚡
+                </div>
+                <h3 class="screen-name">التسجيل</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Register Screen - Create Hero</p>
+                <div class="screen-tags">
+                    <span class="tag">📝 نموذج</span>
+                    <span class="tag">🦸 بطل</span>
+                    <span class="tag">🎮 العاب</span>
+                </div>
+            </div>
+            
+            <!-- Home Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0A0F1C, #00D4FF);">
+                    🏠⚡
+                </div>
+                <h3 class="screen-name">الرئيسية</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Home Screen - Mission Control</p>
+                <div class="screen-tags">
+                    <span class="tag">🏠 الرئيسية</span>
+                    <span class="tag">📺 مسلسلات</span>
+                    <span class="tag">⚔️ مهمات</span>
+                </div>
+            </div>
+            
+            <!-- Search Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F172A, #2563EB);">
+                    🔍⚡
+                </div>
+                <h3 class="screen-name">البحث</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Search Screen - Find Missions</p>
+                <div class="screen-tags">
+                    <span class="tag">🔍 بحث</span>
+                    <span class="tag">🎯精确</span>
+                    <span class="tag">⚡ سريع</span>
+                </div>
+            </div>
+            
+            <!-- Video Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0A0F1C, #1E40AF);">
+                    🎬⚡
+                </div>
+                <h3 class="screen-name">مشاهدة الفيديو</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Video Screen - Battle Replay</p>
+                <div class="screen-tags">
+                    <span class="tag">🎬 فيديو</span>
+                    <span class="tag">⚔️ معركة</span>
+                    <span class="tag">🔵 ازرق</span>
+                </div>
+            </div>
+            
+            <!-- Store Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E40AF, #00D4FF);">
+                    🛒⚡
+                </div>
+                <h3 class="screen-name">المتجر</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Store Screen - Tech Arsenal</p>
+                <div class="screen-tags">
+                    <span class="tag">🛒 متجر</span>
+                    <span class="tag">💎 عملات</span>
+                    <span class="tag">🔧 تقنية</span>
+                </div>
+            </div>
+            
+            <!-- Wallet Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0A0F1C, #2563EB);">
+                    💰⚡
+                </div>
+                <h3 class="screen-name">المحفظة</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Wallet Screen - Coin Vault</p>
+                <div class="screen-tags">
+                    <span class="tag">💰 محفظة</span>
+                    <span class="tag">💎 عملات</span>
+                    <span class="tag">🔐 امان</span>
+                </div>
+            </div>
+            
+            <!-- Profile Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F172A, #00D4FF);">
+                    👤⚡
+                </div>
+                <h3 class="screen-name">الملف الشخصي</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Profile Screen - Hero Stats</p>
+                <div class="screen-tags">
+                    <span class="tag">👤 ملف</span>
+                    <span class="tag">🦸 بطل</span>
+                    <span class="tag">📊 احصائيات</span>
+                </div>
+            </div>
+            
+            <!-- Settings Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E40AF, #0A0F1C);">
+                    ⚙️⚡
+                </div>
+                <h3 class="screen-name">الإعدادات</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Settings Screen - System Config</p>
+                <div class="screen-tags">
+                    <span class="tag">⚙️ اعدادات</span>
+                    <span class="tag">🔧 نظام</span>
+                    <span class="tag">🎛️ تحكم</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Before/After: Boy World Buttons -->
+        <div class="interaction-demo">
+            <div class="interaction-card">
+                <span class="interaction-label before">قبل</span>
+                <div class="interaction-preview">⚫</div>
+                <h4>زر عادي</h4>
+                <p class="interaction-desc">زر بسيط بدون تأثيرات</p>
+            </div>
+            <div class="interaction-card">
+                <span class="interaction-label after">بعد</span>
+                <div class="interaction-preview animate">⚡</div>
+                <h4>زر BOY WORLD</h4>
+                <p class="interaction-desc">مع تأثير الطاقة الكهربائية</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         GIRL WORLD - KAWAII ZONE
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="world-section girl" id="girl-world">
+        <div class="world-header fade-in">
+            <span class="world-badge">🌸 KAWAII ZONE</span>
+            <h2 class="world-title">GIRL WORLD</h2>
+            <p class="world-description">
+                عالم الكاواي الجميل - بتلات ساكورا، قلوب عائمة، وسحر خيالي
+                <br>مستوحى من Honkai Star Rail و Love and Deepspace
+            </p>
+        </div>
+        
+        <div class="screen-showcase">
+            <!-- Splash Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FECDD3, #EC4899);">
+                    🌸🐱
+                </div>
+                <h3 class="screen-name">شاشة البداية</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Splash Screen - Dream Awakening</p>
+                <div class="screen-tags">
+                    <span class="tag">🌸 ساكورا</span>
+                    <span class="tag">💖 حلم</span>
+                    <span class="tag">✨ سحر</span>
+                </div>
+            </div>
+            
+            <!-- Login Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FFE4EC, #EC4899);">
+                    🌸💕
+                </div>
+                <h3 class="screen-name">تسجيل الدخول</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Login Screen - Sweet Entry</p>
+                <div class="screen-tags">
+                    <span class="tag">🌸 ساكورا</span>
+                    <span class="tag">💕 حب</span>
+                    <span class="tag">🐱 كيتي</span>
+                </div>
+            </div>
+            
+            <!-- Register Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FECDD3, #FF69B4);">
+                    📝🌸
+                </div>
+                <h3 class="screen-name">التسجيل</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Register Screen - Create Profile</p>
+                <div class="screen-tags">
+                    <span class="tag">📝 نموذج</span>
+                    <span class="tag">🌸 زهر</span>
+                    <span class="tag">👸 اميرة</span>
+                </div>
+            </div>
+            
+            <!-- Home Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FFF5F7, #FECDD3);">
+                    🏠🌸
+                </div>
+                <h3 class="screen-name">الرئيسية</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Home Screen - Magic Home</p>
+                <div class="screen-tags">
+                    <span class="tag">🏠 الرئيسية</span>
+                    <span class="tag">💕 قلوب</span>
+                    <span class="tag">✨ بريق</span>
+                </div>
+            </div>
+            
+            <!-- Search Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FFE4EC, #DB2777);">
+                    🔍🌸
+                </div>
+                <h3 class="screen-name">البحث</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Search Screen - Find Magic</p>
+                <div class="screen-tags">
+                    <span class="tag">🔍 بحث</span>
+                    <span class="tag">🌸 رقيقة</span>
+                    <span class="tag">💖 جميل</span>
+                </div>
+            </div>
+            
+            <!-- Video Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FECDD3, #EC4899);">
+                    🎬🌸
+                </div>
+                <h3 class="screen-name">مشاهدة الفيديو</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Video Screen - Fantasy Replay</p>
+                <div class="screen-tags">
+                    <span class="tag">🎬 فيديو</span>
+                    <span class="tag">🏰 فانتازيا</span>
+                    <span class="tag">💕 رومانسي</span>
+                </div>
+            </div>
+            
+            <!-- Store Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FFE4EC, #FF69B4);">
+                    🛒🌸
+                </div>
+                <h3 class="screen-name">المتجر</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Store Screen - Princess Shop</p>
+                <div class="screen-tags">
+                    <span class="tag">🛒 متجر</span>
+                    <span class="tag">👸 اميرة</span>
+                    <span class="tag">💎 مجوهرات</span>
+                </div>
+            </div>
+            
+            <!-- Wallet Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FFF5F7, #EC4899);">
+                    💰🌸
+                </div>
+                <h3 class="screen-name">المحفظة</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Wallet Screen - Heart Vault</p>
+                <div class="screen-tags">
+                    <span class="tag">💰 محفظة</span>
+                    <span class="tag">💕 قلوب</span>
+                    <span class="tag">✨ سحر</span>
+                </div>
+            </div>
+            
+            <!-- Profile Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FECDD3, #DB2777);">
+                    👤🌸
+                </div>
+                <h3 class="screen-name">الملف الشخصي</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Profile Screen - Princess Stats</p>
+                <div class="screen-tags">
+                    <span class="tag">👤 ملف</span>
+                    <span class="tag">👸 اميرة</span>
+                    <span class="tag">💖 حب</span>
+                </div>
+            </div>
+            
+            <!-- Settings Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #FFE4EC, #FECDD3);">
+                    ⚙️🌸
+                </div>
+                <h3 class="screen-name">الإعدادات</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Settings Screen - Dream Config</p>
+                <div class="screen-tags">
+                    <span class="tag">⚙️ اعدادات</span>
+                    <span class="tag">🌸 حلم</span>
+                    <span class="tag">✨ تخصيص</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Before/After: Girl World Buttons -->
+        <div class="interaction-demo">
+            <div class="interaction-card">
+                <span class="interaction-label before">قبل</span>
+                <div class="interaction-preview">⚫</div>
+                <h4>زر عادي</h4>
+                <p class="interaction-desc">زر بسيط بدون تأثيرات</p>
+            </div>
+            <div class="interaction-card">
+                <span class="interaction-label after">بعد</span>
+                <div class="interaction-preview animate">🌸💕</div>
+                <h4>زر GIRL WORLD</h4>
+                <p class="interaction-desc">مع تأثير بتلات الساكورا</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         FEMBOY WORLD - NEKO ZONE
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="world-section femboy" id="femboy-world">
+        <div class="world-header fade-in">
+            <span class="world-badge">🐱 NEKO ZONE</span>
+            <h2 class="world-title">FEMBOY WORLD</h2>
+            <p class="world-description">
+                عالم النيكو الأنمي - أضواء نيون بنفسجية،Cats، وتأثيرات الهولوغرام
+                <br>مستوحى من Cyber Neko Worlds و Modern Anime
+            </p>
+        </div>
+        
+        <div class="screen-showcase">
+            <!-- Splash Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F0A1F, #8B5CF6);">
+                    💜🐱
+                </div>
+                <h3 class="screen-name">شاشة البداية</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Splash Screen - Neko Awakening</p>
+                <div class="screen-tags">
+                    <span class="tag">🐱 نيكو</span>
+                    <span class="tag">💜 بنفسجي</span>
+                    <span class="tag">✨ نيون</span>
+                </div>
+            </div>
+            
+            <!-- Login Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E1B4B, #8B5CF6);">
+                    🔐💜
+                </div>
+                <h3 class="screen-name">تسجيل الدخول</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Login Screen - Soft Entry</p>
+                <div class="screen-tags">
+                    <span class="tag">🔐 امان</span>
+                    <span class="tag">💜 بنفسجي</span>
+                    <span class="tag">🐱 كيوت</span>
+                </div>
+            </div>
+            
+            <!-- Register Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F0A1F, #C084FC);">
+                    📝💜
+                </div>
+                <h3 class="screen-name">التسجيل</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Register Screen - Create Neko</p>
+                <div class="screen-tags">
+                    <span class="tag">📝 نموذج</span>
+                    <span class="tag">🐱 قط</span>
+                    <span class="tag">💜 انمي</span>
+                </div>
+            </div>
+            
+            <!-- Home Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E1B4B, #7C3AED);">
+                    🏠💜
+                </div>
+                <h3 class="screen-name">الرئيسية</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Home Screen - Aesthetic Home</p>
+                <div class="screen-tags">
+                    <span class="tag">🏠 الرئيسية</span>
+                    <span class="tag">✨ جمالي</span>
+                    <span class="tag">💜 بنفسجي</span>
+                </div>
+            </div>
+            
+            <!-- Search Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F0A1F, #8B5CF6);">
+                    🔍💜
+                </div>
+                <h3 class="screen-name">البحث</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Search Screen - Find Aesthetic</p>
+                <div class="screen-tags">
+                    <span class="tag">🔍 بحث</span>
+                    <span class="tag">💜 ناعم</span>
+                    <span class="tag">🎨 فن</span>
+                </div>
+            </div>
+            
+            <!-- Video Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E1B4B, #A78BFA);">
+                    🎬💜
+                </div>
+                <h3 class="screen-name">مشاهدة الفيديو</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Video Screen - Emotion Replay</p>
+                <div class="screen-tags">
+                    <span class="tag">🎬 فيديو</span>
+                    <span class="tag">💜 مشاعر</span>
+                    <span class="tag">🐱 كيوت</span>
+                </div>
+            </div>
+            
+            <!-- Store Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F0A1F, #C084FC);">
+                    🛒💜
+                </div>
+                <h3 class="screen-name">المتجر</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Store Screen - Neko Shop</p>
+                <div class="screen-tags">
+                    <span class="tag">🛒 متجر</span>
+                    <span class="tag">🐱 نيكو</span>
+                    <span class="tag">✨ متعة</span>
+                </div>
+            </div>
+            
+            <!-- Wallet Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E1B4B, #8B5CF6);">
+                    💰💜
+                </div>
+                <h3 class="screen-name">المحفظة</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Wallet Screen - Star Vault</p>
+                <div class="screen-tags">
+                    <span class="tag">💰 محفظة</span>
+                    <span class="tag">⭐ نجوم</span>
+                    <span class="tag">💜 سماوي</span>
+                </div>
+            </div>
+            
+            <!-- Profile Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #0F0A1F, #7C3AED);">
+                    👤💜
+                </div>
+                <h3 class="screen-name">الملف الشخصي</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Profile Screen - Neko Stats</p>
+                <div class="screen-tags">
+                    <span class="tag">👤 ملف</span>
+                    <span class="tag">🐱 نيكو</span>
+                    <span class="tag">💜 جمالي</span>
+                </div>
+            </div>
+            
+            <!-- Settings Screen -->
+            <div class="screen-card fade-in">
+                <div class="screen-preview" style="background: linear-gradient(135deg, #1E1B4B, #A78BFA);">
+                    ⚙️💜
+                </div>
+                <h3 class="screen-name">الإعدادات</h3>
+                <p style="margin-bottom: 15px; opacity: 0.7; font-size: 14px;">Settings Screen - Soft Config</p>
+                <div class="screen-tags">
+                    <span class="tag">⚙️ اعدادات</span>
+                    <span class="tag">💜 ناعم</span>
+                    <span class="tag">🎨 تخصيص</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Before/After: Femboy World Buttons -->
+        <div class="interaction-demo">
+            <div class="interaction-card">
+                <span class="interaction-label before">قبل</span>
+                <div class="interaction-preview">⚫</div>
+                <h4>زر عادي</h4>
+                <p class="interaction-desc">زر بسيط بدون تأثيرات</p>
+            </div>
+            <div class="interaction-card">
+                <span class="interaction-label after">بعد</span>
+                <div class="interaction-preview animate">💜🐱</div>
+                <h4>زر FEMBOY WORLD</h4>
+                <p class="interaction-desc">مع تأثير الهولوغرام والنيون</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         VIDEO EXPERIENCE SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="video-section" id="video-experience">
+        <div class="world-header fade-in">
+            <span class="world-badge">🎬 VIDEO EXPERIENCE</span>
+            <h2 class="world-title" style="color: #fff;">تجربة فيديو سينمائية</h2>
+            <p class="world-description">
+                عند بدء الفيديو، نهايته، أو تحقيق إنجاز - يتفاعل الكون معك
+            </p>
+        </div>
+        
+        <div class="video-player-mock fade-in">
+            <div class="video-overlay">
+                <div class="video-title">مسلسل أنمي - الحلقة ١</div>
+                <div class="video-progress">
+                    <div class="video-progress-fill"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="premium-card" style="max-width: 800px; margin: 60px auto; text-align: center;">
+            <h3 style="font-size: 24px; margin-bottom: 20px;">🎬 Character Reactions</h3>
+            <p style="opacity: 0.7; margin-bottom: 30px;">
+                الشخصيات تتفاعل مع افعالك - نجاح، فشل، او تحقيق هدف
+            </p>
+            <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 60px;">🎉</div>
+                    <div style="font-size: 14px; margin-top: 10px;">إنجاز محرر</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 60px;">⚡</div>
+                    <div style="font-size: 14px; margin-top: 10px;">طاقة متدفقة</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 60px;">💜</div>
+                    <div style="font-size: 14px; margin-top: 10px;">تأثير سحري</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         STORE SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="store-section" id="store">
+        <div class="world-header fade-in">
+            <span class="world-badge">🛒 STORE</span>
+            <h2 class="world-title" style="color: #fff;">متجر الأنمي</h2>
+            <p class="world-description">
+                Avatars, Frames, Stickers, Effects - كل شيء بأنمي
+            </p>
+        </div>
+        
+        <div class="store-grid">
+            <div class="store-item fade-in">
+                <div class="store-icon">🦸</div>
+                <div class="store-name">Avatar - Cyber Hero</div>
+                <div>
+                    <span class="store-price">500 💎</span>
+                    <span class="store-price-old">1000 💎</span>
+                </div>
+            </div>
+            <div class="store-item fade-in">
+                <div class="store-icon">🌸</div>
+                <div class="store-name">Avatar - Sakura Princess</div>
+                <div>
+                    <span class="store-price">450 💎</span>
+                    <span class="store-price-old">900 💎</span>
+                </div>
+            </div>
+            <div class="store-item fade-in">
+                <div class="store-icon">🐱</div>
+                <div class="store-name">Avatar - Neko Spirit</div>
+                <div>
+                    <span class="store-price">550 💎</span>
+                    <span class="store-price-old">1100 💎</span>
+                </div>
+            </div>
+            <div class="store-item fade-in">
+                <div class="store-icon">✨</div>
+                <div class="store-name">Effect - Starfield</div>
+                <div>
+                    <span class="store-price">200 💎</span>
+                    <span class="store-price-old">400 💎</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">HOXBOX</div>
+        <div class="footer-links">
+            <a href="#">من نحن</a>
+            <a href="#">الشروط</a>
+            <a href="#">الخصوصية</a>
+            <a href="#">الدعم</a>
+            <a href="#">اتصل بنا</a>
+        </div>
+        <div class="footer-copyright">
+            © 2026 HOXBOX - عالم الأنمي الحي. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+    
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // PARTICLE SYSTEM
+        // ═══════════════════════════════════════════════════════════
+        
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#00D4FF', '#8B5CF6', '#EC4899', '#FFD700'];
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        createParticles();
+        
+        // ═══════════════════════════════════════════════════════════
+        // LOADING SCREEN
+        // ═══════════════════════════════════════════════════════════
+        
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 2500);
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // SCROLL ANIMATIONS
+        // ═══════════════════════════════════════════════════════════
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // WORLD SELECTOR
+        // ═══════════════════════════════════════════════════════════
+        
+        document.querySelectorAll('.world-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.world-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const world = btn.dataset.world;
+                const targetSection = document.getElementById(world + '-world');
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // ═══════════════════════════════════════════════════════════
+        // BUTTON STATES DEMO
+        // ═══════════════════════════════════════════════════════════
+        
+        let buttonStates = ['btn-primary', 'btn-secondary', 'loading', 'success', 'error'];
+        let currentState = 0;
+        
+        // Demo button state cycling
+        setInterval(() => {
+            const demoBtn = document.querySelector('.hero-buttons .btn-primary');
+            if (demoBtn) {
+                demoBtn.className = 'btn ' + buttonStates[currentState % buttonStates.length];
+                if (buttonStates[currentState % buttonStates.length] === 'loading') {
+                    demoBtn.textContent = '';
+                } else {
+                    demoBtn.textContent = '🚀 ابدأ المغامرة';
+                }
+                currentState++;
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

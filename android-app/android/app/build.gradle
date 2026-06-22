@@ -1,0 +1,83 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+// apply plugin: "com.google.gms.google-services"  // re-enable after adding google-services.json
+// apply plugin: "io.sentry.android.gradle"         // re-enable after configuring Sentry DSN
+
+react {
+    // React Native 0.74 — autolinking is handled via native_modules.gradle below
+}
+
+def releaseKeystoreProperties = new Properties()
+def releaseKeystorePropertiesFile = rootProject.file("keystore.properties")
+if (releaseKeystorePropertiesFile.exists()) {
+    releaseKeystoreProperties.load(new FileInputStream(releaseKeystorePropertiesFile))
+}
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "tv.hoxbox.app"
+    compileSdkVersion 34
+
+    defaultConfig {
+        applicationId "tv.hoxbox.app"
+        minSdkVersion 24
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0.0"
+        multiDexEnabled true
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+        release {
+            keyAlias releaseKeystoreProperties["keyAlias"] ?: ""
+            keyPassword releaseKeystoreProperties["keyPassword"] ?: ""
+            storeFile releaseKeystoreProperties["storeFile"] ? file(releaseKeystoreProperties["storeFile"]) : null
+            storePassword releaseKeystoreProperties["storePassword"] ?: ""
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".debug"
+            resValue "string", "app_name", "HOXBOX (Debug)"
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("com.facebook.react:hermes-android")
+    implementation "androidx.multidex:multidex:2.0.1"
+    // implementation platform("com.google.firebase:firebase-bom:33.0.0")
+    // implementation "com.google.firebase:firebase-analytics"
+    // implementation "com.google.firebase:firebase-crashlytics"
+    // implementation "com.google.android.gms:play-services-ads:23.2.0"
+}
+
+apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)

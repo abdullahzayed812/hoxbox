@@ -1,0 +1,448 @@
+openapi: 3.0.3
+info:
+  title: HOXBOX API
+  description: |
+    Premium Micro-Drama Streaming Platform API
+    
+    ## Authentication
+    Use Bearer JWT tokens for authenticated endpoints.
+    Obtain tokens via `/v1/auth/login`.
+    
+    ## Rate Limiting
+    - Global: 200 req / 15 min
+    - Auth endpoints: 10 req / 15 min
+    - Upload endpoints: 20 req / hour
+    
+    ## Versioning
+    Current version: v1. Deprecated versions are sunset after 6 months.
+  version: 1.0.0
+  contact:
+    name: HOXBOX Engineering
+    email: api@hoxbox.tv
+  license:
+    name: Proprietary
+servers:
+  - url: https://api.hoxbox.tv/v1
+    description: Production
+  - url: https://staging-api.hoxbox.tv/v1
+    description: Staging
+  - url: http://localhost:4000/v1
+    description: Development
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+        requestId:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+
+    User:
+      type: object
+      properties:
+        id:        { type: string, format: uuid }
+        email:     { type: string, format: email }
+        username:  { type: string }
+        world:     { type: string, enum: [classic, boy, girl, femboy] }
+        coins:     { type: integer }
+        level:     { type: integer }
+        xp:        { type: integer }
+        role:      { type: string, enum: [user, admin, moderator] }
+        createdAt: { type: string, format: date-time }
+
+    Series:
+      type: object
+      properties:
+        id:           { type: string, format: uuid }
+        title:        { type: string }
+        description:  { type: string }
+        coverImage:   { type: string }
+        world:        { type: string, enum: [classic, boy, girl, femboy] }
+        genres:       { type: array, items: { type: string } }
+        totalEpisodes:{ type: integer }
+        views:        { type: integer }
+        likes:        { type: integer }
+        isPremium:    { type: boolean }
+        publishedAt:  { type: string, format: date-time }
+
+    Episode:
+      type: object
+      properties:
+        id:         { type: string, format: uuid }
+        seriesId:   { type: string, format: uuid }
+        number:     { type: integer }
+        title:      { type: string }
+        duration:   { type: integer }
+        isFree:     { type: boolean }
+        coinCost:   { type: integer }
+        adRequired: { type: boolean }
+        views:      { type: integer }
+
+    AuthTokens:
+      type: object
+      properties:
+        accessToken:  { type: string }
+        refreshToken: { type: string }
+
+    Pagination:
+      type: object
+      properties:
+        page:  { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+        pages: { type: integer }
+
+  parameters:
+    PageParam:
+      name: page
+      in: query
+      schema: { type: integer, default: 1 }
+    LimitParam:
+      name: limit
+      in: query
+      schema: { type: integer, default: 20, maximum: 100 }
+    WorldParam:
+      name: world
+      in: query
+      schema: { type: string, enum: [classic, boy, girl, femboy] }
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  version: { type: string }
+
+  /auth/register:
+    post:
+      summary: Register new user
+      security: []
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, username, password]
+              properties:
+                email:    { type: string, format: email }
+                username: { type: string, minLength: 3, maxLength: 30 }
+                password: { type: string, minLength: 8 }
+                world:    { type: string, enum: [classic, boy, girl, femboy] }
+      responses:
+        "201":
+          description: User registered
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      data:
+                        allOf:
+                          - $ref: "#/components/schemas/AuthTokens"
+                          - type: object
+                            properties:
+                              user: { $ref: "#/components/schemas/User" }
+        "409":
+          description: Email already exists
+
+  /auth/login:
+    post:
+      summary: Login
+      security: []
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:    { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200":
+          description: Login successful
+        "401":
+          description: Invalid credentials
+
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      security: []
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken: { type: string }
+      responses:
+        "200":
+          description: New tokens issued
+
+  /auth/logout:
+    post:
+      summary: Logout
+      tags: [Authentication]
+      responses:
+        "200":
+          description: Logged out
+
+  /users/me:
+    get:
+      summary: Get current user profile
+      tags: [Users]
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/User" }
+    patch:
+      summary: Update profile
+      tags: [Users]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                bio:      { type: string }
+                avatar:   { type: string }
+      responses:
+        "200":
+          description: Profile updated
+
+  /series:
+    get:
+      summary: List all series
+      security: []
+      tags: [Series]
+      parameters:
+        - $ref: "#/components/parameters/WorldParam"
+        - $ref: "#/components/parameters/PageParam"
+        - $ref: "#/components/parameters/LimitParam"
+        - name: genre
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Series list
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Series" }
+                      pagination: { $ref: "#/components/schemas/Pagination" }
+
+  /series/search:
+    get:
+      summary: Search series
+      security: []
+      tags: [Series]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Search results
+
+  /series/{id}:
+    get:
+      summary: Get series by ID
+      security: []
+      tags: [Series]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Series details
+        "404":
+          description: Series not found
+
+  /series/{id}/like:
+    post:
+      summary: Like a series
+      tags: [Series]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Like recorded
+
+  /episodes/{seriesId}:
+    get:
+      summary: Get episodes for a series
+      security: []
+      tags: [Episodes]
+      parameters:
+        - name: seriesId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Episode list
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Episode" }
+
+  /episodes/{id}/unlock:
+    post:
+      summary: Unlock a locked episode
+      tags: [Episodes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                method: { type: string, enum: [coins, ad] }
+      responses:
+        "200":
+          description: Episode unlocked
+        "402":
+          description: Insufficient coins
+
+  /episodes/{id}/watch:
+    post:
+      summary: Record watch progress
+      tags: [Episodes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                progress: { type: integer, minimum: 0, maximum: 100 }
+      responses:
+        "200":
+          description: Progress recorded
+
+  /coins/balance:
+    get:
+      summary: Get coin balance
+      tags: [Coins]
+      responses:
+        "200":
+          description: Balance info
+
+  /coins/daily-reward:
+    post:
+      summary: Claim daily reward
+      tags: [Coins]
+      responses:
+        "200":
+          description: Reward claimed
+        "400":
+          description: Already claimed today
+
+  /coins/transactions:
+    get:
+      summary: Transaction history
+      tags: [Coins]
+      responses:
+        "200":
+          description: Transaction list
+
+  /analytics/dashboard:
+    get:
+      summary: Dashboard statistics
+      tags: [Analytics]
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalUsers:        { type: integer }
+                  totalSeries:       { type: integer }
+                  totalEpisodes:     { type: integer }
+                  totalTransactions: { type: integer }

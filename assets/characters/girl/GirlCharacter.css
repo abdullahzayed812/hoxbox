@@ -1,0 +1,440 @@
+/**
+ * HOXBOX - Girl Character Animations CSS
+ * Kawaii Fantasy Universe Animations
+ */
+
+/* Base Character Styles */
+.girl-character-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+.girl-character {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.girl-character:hover {
+  transform: scale(1.05);
+}
+
+/* Image Container */
+.girl-image-container {
+  position: relative;
+  z-index: 2;
+}
+
+.girl-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgba(255, 183, 197, 0.6));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Expression Overlay */
+.girl-expression {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Magical Aura */
+.girl-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130%;
+  height: 130%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(255, 183, 197, 0.4) 0%, rgba(255, 105, 180, 0.2) 50%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.6;
+  animation: aura-magic 2.5s ease-in-out infinite;
+}
+
+@keyframes aura-magic {
+  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.15) rotate(10deg); opacity: 0.9; }
+}
+
+/* Sakura Petals */
+.sakura-petals {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.sakura-petal {
+  position: absolute;
+  font-size: 1rem;
+  opacity: 0;
+  animation: sakura-fall 4s ease-in-out infinite;
+}
+
+.petal-1 { top: -10px; left: 10%; animation-delay: 0s; }
+.petal-2 { top: -10px; left: 30%; animation-delay: 0.5s; }
+.petal-3 { top: -10px; left: 50%; animation-delay: 1s; }
+.petal-4 { top: -10px; left: 70%; animation-delay: 1.5s; }
+.petal-5 { top: -10px; left: 90%; animation-delay: 2s; }
+.petal-6 { top: -10px; left: 20%; animation-delay: 2.5s; }
+.petal-7 { top: -10px; left: 60%; animation-delay: 3s; }
+.petal-8 { top: -10px; left: 80%; animation-delay: 3.5s; }
+
+@keyframes sakura-fall {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(120px) rotate(360deg) scale(1); }
+}
+
+/* Floating Hearts */
+.floating-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.heart {
+  position: absolute;
+  font-size: 0.8rem;
+  opacity: 0;
+  animation: heart-float 3s ease-in-out infinite;
+}
+
+.heart-1 { bottom: 10%; left: -10%; animation-delay: 0s; }
+.heart-2 { bottom: 20%; right: -10%; animation-delay: 0.8s; }
+.heart-3 { bottom: 5%; left: -15%; animation-delay: 1.6s; }
+.heart-4 { bottom: 15%; right: -15%; animation-delay: 2.4s; }
+
+@keyframes heart-float {
+  0% { opacity: 0; transform: translateY(20px) scale(0.5); }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+/* Magic Sparkles */
+.magic-sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 0.6rem;
+  opacity: 0;
+  animation: sparkle-twinkle 1.5s ease-in-out infinite;
+}
+
+.sparkle-1 { top: 20%; left: 10%; animation-delay: 0s; }
+.sparkle-2 { top: 40%; right: 15%; animation-delay: 0.3s; }
+.sparkle-3 { top: 60%; left: 20%; animation-delay: 0.6s; }
+.sparkle-4 { top: 30%; right: 10%; animation-delay: 0.9s; }
+.sparkle-5 { top: 70%; right: 20%; animation-delay: 1.2s; }
+.sparkle-6 { top: 50%; left: 5%; animation-delay: 0.4s; }
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+/* Ribbon Effect */
+.ribbon-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ribbon {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #FFB7C5, #FF69B4, #FFB7C5, transparent);
+  height: 3px;
+  border-radius: 2px;
+  animation: ribbon-wave 2s ease-in-out infinite;
+}
+
+.ribbon-1 { top: 30%; width: 60%; left: 20%; animation-delay: 0s; }
+.ribbon-2 { top: 70%; width: 50%; left: 25%; animation-delay: 0.5s; }
+
+@keyframes ribbon-wave {
+  0%, 100% { transform: translateX(-10%) scaleX(0.8); opacity: 0.5; }
+  50% { transform: translateX(10%) scaleX(1.2); opacity: 1; }
+}
+
+/* ============================================
+   EMOTION ANIMATIONS
+   ============================================ */
+
+/* IDLE - Magical Float */
+.girl-character.emotion-idle.animating .girl-image {
+  animation: idle-float 2.5s ease-in-out infinite;
+}
+
+@keyframes idle-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.girl-character.emotion-idle.animating .girl-aura {
+  animation: aura-idle 2.5s ease-in-out infinite;
+}
+
+@keyframes aura-idle {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
+}
+
+/* WALK - Graceful Step */
+.girl-character.emotion-walk.animating .girl-image {
+  animation: walk-grace 0.9s ease-in-out infinite;
+}
+
+@keyframes walk-grace {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  25% { transform: translateY(-8px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(2deg); }
+  75% { transform: translateY(-4px) rotate(0deg); }
+}
+
+/* JUMP - Magical Jump */
+.girl-character.emotion-jump.animating .girl-image {
+  animation: jump-magic 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes jump-magic {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-35px) scale(1.1); }
+  50% { transform: translateY(-45px) scale(1.05); }
+  70% { transform: translateY(-25px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.girl-character.emotion-jump .sakura-petal {
+  animation: jump-sakura 0.7s ease-out forwards;
+}
+
+/* CELEBRATE - Sparkle Burst */
+.girl-character.emotion-celebrate.animating .girl-image {
+  animation: celebrate-sparkle 1.2s ease-out forwards;
+}
+
+@keyframes celebrate-sparkle {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.25) rotate(-8deg); }
+  50% { transform: scale(1.35) rotate(8deg); }
+  75% { transform: scale(1.2) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.girl-character.emotion-celebrate .sparkle {
+  animation: celebrate-spark 0.6s ease-out infinite;
+}
+
+.girl-character.emotion-celebrate .sparkle-1 { animation-delay: 0s; }
+.girl-character.emotion-celebrate .sparkle-2 { animation-delay: 0.1s; }
+.girl-character.emotion-celebrate .sparkle-3 { animation-delay: 0.2s; }
+.girl-character.emotion-celebrate .sparkle-4 { animation-delay: 0.3s; }
+.girl-character.emotion-celebrate .sparkle-5 { animation-delay: 0.4s; }
+.girl-character.emotion-celebrate .sparkle-6 { animation-delay: 0.5s; }
+
+@keyframes celebrate-spark {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(2) rotate(180deg); }
+  100% { opacity: 0; transform: scale(0) rotate(360deg); }
+}
+
+/* WAVE - Sweet Hello */
+.girl-character.emotion-wave.animating .girl-image {
+  animation: wave-cute 0.9s ease-out forwards;
+}
+
+@keyframes wave-cute {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(8deg); }
+}
+
+.girl-character.emotion-wave .heart {
+  animation: wave-heart 0.9s ease-out forwards;
+}
+
+@keyframes wave-heart {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(0) translateY(-20px); }
+}
+
+/* THINK - Contemplation */
+.girl-character.emotion-think.animating .girl-image {
+  animation: think-cute 1.8s ease-in-out infinite;
+}
+
+@keyframes think-cute {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-4px) rotate(-3deg); }
+  60% { transform: translateY(-6px) rotate(0deg); }
+}
+
+.girl-character.emotion-think .girl-aura {
+  animation: think-glow 1.8s ease-in-out infinite;
+  background: radial-gradient(ellipse, rgba(255, 183, 197, 0.3) 0%, transparent 70%);
+}
+
+/* VICTORY - Princess Pose */
+.girl-character.emotion-victory.animating .girl-image {
+  animation: victory-princess 1.4s ease-out forwards;
+}
+
+@keyframes victory-princess {
+  0% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.2) translateY(-15px); }
+  50% { transform: scale(1.3) translateY(-20px); }
+  100% { transform: scale(1.1) translateY(-8px); }
+}
+
+.girl-character.emotion-victory .ribbon {
+  animation: victory-ribbon 1.4s ease-out forwards;
+}
+
+@keyframes victory-ribbon {
+  0% { transform: scaleX(0); }
+  50% { transform: scaleX(1.5); }
+  100% { transform: scaleX(1); }
+}
+
+/* SAD - Gentle Sorrow */
+.girl-character.emotion-sad.animating .girl-image {
+  animation: sad-gentle 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(200, 200, 255, 0.3)) saturate(0.6);
+}
+
+@keyframes sad-gentle {
+  0%, 100% { transform: translateY(0) scale(0.95); }
+  50% { transform: translateY(3px) scale(0.93); }
+}
+
+.girl-character.emotion-sad .sakura-petal {
+  animation: sad-sakura 3s ease-in-out infinite;
+}
+
+/* EXCITED - Happy Jump */
+.girl-character.emotion-excited.animating .girl-image {
+  animation: excited-happy 0.6s ease-in-out infinite;
+}
+
+@keyframes excited-happy {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-4px) rotate(-2deg); }
+  75% { transform: translateX(4px) rotate(2deg); }
+}
+
+.girl-character.emotion-excited .heart {
+  animation: excited-heart 0.5s ease-out infinite;
+}
+
+/* WELCOME - Magical Entrance */
+.girl-character.emotion-welcome.animating .girl-image {
+  animation: welcome-magic 1.1s ease-out forwards;
+}
+
+@keyframes welcome-magic {
+  0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+  40% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+  60% { transform: scale(0.9) rotate(-5deg); }
+  80% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* GOODBYE - Soft Farewell */
+.girl-character.emotion-goodbye.animating .girl-image {
+  animation: goodbye-soft 1.6s ease-in-out forwards;
+}
+
+@keyframes goodbye-soft {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(0.85); opacity: 0.4; }
+}
+
+/* DANCE - Sakura Dance */
+.girl-character.emotion-dance.animating .girl-image {
+  animation: dance-sakura 1s ease-in-out infinite;
+}
+
+@keyframes dance-sakura {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  25% { transform: rotate(5deg) translateY(-10px); }
+  50% { transform: rotate(10deg) translateY(0); }
+  75% { transform: rotate(-5deg) translateY(-5px); }
+}
+
+.girl-character.emotion-dance .sakura-petal {
+  animation: dance-petal 2s ease-in-out infinite;
+}
+
+.girl-character.emotion-dance .ribbon {
+  animation: dance-ribbon 0.8s ease-in-out infinite;
+}
+
+/* ============================================
+   SPEED VARIATIONS
+   ============================================ */
+
+.girl-character.speed-slow .girl-image {
+  animation-duration: 3.5s !important;
+}
+
+.girl-character.speed-fast .girl-image {
+  animation-duration: 0.6s !important;
+}
+
+/* Size Variations */
+.girl-character.size-sm { transform: scale(0.6); }
+.girl-character.size-md { transform: scale(1); }
+.girl-character.size-lg { transform: scale(1.5); }
+.girl-character.size-xl { transform: scale(2); }
+
+/* Expression Emojis */
+.girl-expression.expression-idle::after { content: '😊'; }
+.girl-expression.expression-walk::after { content: '👣'; }
+.girl-expression.expression-jump::after { content: '💫'; }
+.girl-expression.expression-celebrate::after { content: '🎉'; }
+.girl-expression.expression-wave::after { content: '👋'; }
+.girl-expression.expression-think::after { content: '🤔'; }
+.girl-expression.expression-victory::after { content: '👑'; }
+.girl-expression.expression-sad::after { content: '😢'; }
+.girl-expression.expression-excited::after { content: '💖'; }
+.girl-expression.expression-welcome::after { content: '🌸'; }
+.girl-expression.expression-goodbye::after { content: '👋'; }
+.girl-expression.expression-dance::after { content: '💃'; }

@@ -1,0 +1,21 @@
+{
+  "name": "@hoxbox/ios",
+  "version": "1.0.0",
+  "description": "HOXBOX iOS Application - Production Ready",
+  "main": "index.js",
+  "scripts": {
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "build": "xcodebuild -workspace ios/HOXBOX.xcworkspace -scheme HOXBOX -configuration Release -archivePath build/HOXBOX.xcarchive archive",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "18.3.0",
+    "react-native": "0.74.2"
+  },
+  "devDependencies": {
+    "@react-native/metro-config": "0.74.84",
+    "@react-native/typescript-config": "0.74.84",
+    "typescript": "^5.4.0"
+  }
+}

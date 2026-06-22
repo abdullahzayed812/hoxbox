@@ -1,0 +1,9 @@
+{
+  "schema": "./src/infrastructure/database/schema.ts",
+  "dialect": "postgresql",
+  "dbCredentials": {
+    "url": "postgresql://user:password@localhost:5432/hoxbox_prod"
+  },
+  "verbose": true,
+  "strict": false
+}

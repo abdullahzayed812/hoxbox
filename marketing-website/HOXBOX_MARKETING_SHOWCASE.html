@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOXBOX - Enter the Universe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --boy-primary: #6C63FF;
+            --boy-secondary: #4ECDC4;
+            --girl-primary: #FF6B9D;
+            --girl-secondary: #C44569;
+            --femboy-primary: #A855F7;
+            --femboy-secondary: #EC4899;
+            --bg-dark: #0a0a1a;
+            --text-light: #ffffff;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a1a3e 0%, #0a0a1a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-logo {
+            width: 150px;
+            height: 150px;
+            animation: pulse 2s infinite;
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            animation: loading 2s ease-in-out infinite;
+            border-radius: 2px;
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10,10,26,0.9) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover { color: var(--text-light); }
+        
+        .nav-cta {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--femboy-primary), var(--girl-primary));
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(168,85,247,0.4);
+        }
+        
+        /* Section Base */
+        section {
+            min-height: 100vh;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* ========== SECTION 1: CINEMATIC HERO ========== */
+        #hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 50%, #0a0a1a 100%);
+            position: relative;
+        }
+        
+        .hero-particles {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: float 10s infinite;
+            opacity: 0.5;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            50% { transform: translateY(-100vh) translateX(50px); }
+        }
+        
+        .hero-content {
+            z-index: 10;
+            position: relative;
+        }
+        
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+        
+        .hero-title span {
+            display: block;
+            background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 5s infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero-cta {
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hero-cta-primary {
+            background: linear-gradient(135deg, var(--femboy-primary), var(--girl-primary));
+            color: white;
+        }
+        
+        .hero-cta-secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(168,85,247,0.4);
+        }
+        
+        /* Hero Characters */
+        .hero-characters {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            perspective: 1000px;
+        }
+        
+        .hero-character {
+            width: 200px;
+            height: 280px;
+            border-radius: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: floatChar 4s ease-in-out infinite;
+        }
+        
+        .hero-character:nth-child(1) { animation-delay: 0s; }
+        .hero-character:nth-child(2) { animation-delay: 0.5s; }
+        .hero-character:nth-child(3) { animation-delay: 1s; }
+        
+        @keyframes floatChar {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+        
+        .hero-character-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border-radius: 20px;
+            opacity: 0.8;
+        }
+        
+        .hero-character.boy .hero-character-bg {
+            background: linear-gradient(180deg, var(--boy-primary) 0%, var(--boy-secondary) 100%);
+        }
+        
+        .hero-character.girl .hero-character-bg {
+            background: linear-gradient(180deg, var(--girl-primary) 0%, var(--girl-secondary) 100%);
+        }
+        
+        .hero-character.femboy .hero-character-bg {
+            background: linear-gradient(180deg, var(--femboy-primary) 0%, var(--femboy-secondary) 100%);
+        }
+        
+        .hero-character-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+        }
+        
+        .hero-character-label {
+            position: absolute;
+            bottom: 20px;
+            left: 0; right: 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--femboy-primary), var(--girl-primary));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(168,85,247,0.4);
+            transition: transform 0.3s;
+        }
+        
+        .music-toggle:hover { transform: scale(1.1); }
+        .music-toggle.playing { animation: pulse 1s infinite; }
+        
+        /* ========== SECTION 2: SPLASH EXPERIENCE ========== */
+        #splash {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 100%);
+        }
+        
+        .splash-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .splash-phase {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .splash-phase:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .splash-screen {
+            flex: 1;
+            aspect-ratio: 9/16;
+            max-width: 350px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        
+        .splash-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            right: 0; bottom: 0;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+        }
+        
+        .splash-screen.boy {
+            background: linear-gradient(180deg, #1a1a4a 0%, #0a0a1a 100%);
+        }
+        
+        .splash-screen.girl {
+            background: linear-gradient(180deg, #4a1a3a 0%, #1a0a2a 100%);
+        }
+        
+        .splash-screen.femboy {
+            background: linear-gradient(180deg, #3a1a4a 0%, #1a0a2a 100%);
+        }
+        
+        .splash-content {
+            flex: 1;
+        }
+        
+        .splash-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--boy-primary), var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .splash-content p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+        }
+        
+        .splash-timeline {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .splash-timeline-item {
+            padding: 15px 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .splash-timeline-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 5px;
+        }
+        
+        .splash-timeline-item strong {
+            font-size: 1.5rem;
+        }
+        
+        /* ========== SECTION 3: WORLD SELECTION ========== */
+        #worlds {
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .world-cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .world-card {
+            width: 350px;
+            aspect-ratio: 3/4;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+        
+        .world-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            right: 0; bottom: 0;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .world-card:hover::before {
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .world-card:hover {
+            transform: translateY(-20px) scale(1.02);
+        }
+        
+        .world-card.boy {
+            background: linear-gradient(180deg, #2a2a6a 0%, #1a1a4a 50%, #0a0a2a 100%);
+        }
+        
+        .world-card.girl {
+            background: linear-gradient(180deg, #6a2a4a 0%, #4a1a3a 50%, #2a0a2a 100%);
+        }
+        
+        .world-card.femboy {
+            background: linear-gradient(180deg, #5a2a6a 0%, #3a1a4a 50%, #1a0a2a 100%);
+        }
+        
+        .world-card-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        
+        .world-card-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .world-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .world-card p {
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+        }
+        
+        .world-card-states {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .state-badge {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* ========== SECTIONS 4-6: UNIVERSE JOURNEYS ========== */
+        .universe-journey {
+            padding: 100px 40px;
+        }
+        
+        .journey-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .journey-header h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .journey-header.boy h2 {
+            background: linear-gradient(135deg, var(--boy-primary), var(--boy-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .journey-header.girl h2 {
+            background: linear-gradient(135deg, var(--girl-primary), var(--girl-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .journey-header.femboy h2 {
+            background: linear-gradient(135deg, var(--femboy-primary), var(--femboy-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .journey-screens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .journey-screen {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .journey-screen:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        
+        .journey-screen-inner {
+            aspect-ratio: 9/16;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .journey-screen-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .journey-screen h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .journey-screen p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+        }
+        
+        .journey-screen.boy .journey-screen-inner {
+            background: linear-gradient(180deg, #1a1a4a 0%, #0a0a2a 100%);
+        }
+        
+        .journey-screen.girl .journey-screen-inner {
+            background: linear-gradient(180deg, #3a1a3a 0%, #1a0a1a 100%);
+        }
+        
+        .journey-screen.femboy .journey-screen-inner {
+            background: linear-gradient(180deg, #2a1a4a 0%, #0a0a1a 100%);
+        }
+        
+        /* Screen states */
+        .screen-states {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .state-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .state-dot.static { background: #4ECDC4; }
+        .state-dot.animated { background: #6C63FF; }
+        .state-dot.interactive { background: #FF6B9D; }
+        
+        /* ========== SECTION 7: VIDEO EXPERIENCE ========== */
+        #video {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 100%);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .video-card {
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .video-card-inner {
+            aspect-ratio: 9/16;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .video-card-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+        }
+        
+        .video-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .video-card p {
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+        }
+        
+        .video-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .video-feature {
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        /* ========== SECTION 8: ANIMATION SHOWCASE ========== */
+        #animations {
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .animation-demo {
+            border-radius: 20px;
+            padding: 40px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .animation-preview {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .anim-button {
+            padding: 15px 35px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .anim-button.boy {
+            background: linear-gradient(135deg, var(--boy-primary), var(--boy-secondary));
+            color: white;
+        }
+        
+        .anim-button.girl {
+            background: linear-gradient(135deg, var(--girl-primary), var(--girl-secondary));
+            color: white;
+        }
+        
+        .anim-button.femboy {
+            background: linear-gradient(135deg, var(--femboy-primary), var(--femboy-secondary));
+            color: white;
+        }
+        
+        .anim-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(108,99,255,0.4);
+        }
+        
+        .anim-card {
+            width: 80px;
+            height: 100px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+        
+        .anim-card.boy { background: var(--boy-primary); }
+        .anim-card.girl { background: var(--girl-primary); }
+        .anim-card.femboy { background: var(--femboy-primary); }
+        
+        .anim-particles {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .anim-particle {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: particleAnim 1s infinite;
+        }
+        
+        .anim-particle:nth-child(1) { background: var(--boy-primary); animation-delay: 0s; }
+        .anim-particle:nth-child(2) { background: var(--girl-primary); animation-delay: 0.2s; }
+        .anim-particle:nth-child(3) { background: var(--femboy-primary); animation-delay: 0.4s; }
+        
+        @keyframes particleAnim {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-30px) scale(0.5); opacity: 0.5; }
+        }
+        
+        .anim-reward {
+            font-size: 50px;
+            animation: rewardPop 1s infinite;
+        }
+        
+        @keyframes rewardPop {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-10deg); }
+            75% { transform: scale(1.2) rotate(10deg); }
+        }
+        
+        .animation-demo h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .animation-demo p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* ========== SECTION 9: STORE & ACHIEVEMENTS ========== */
+        #store {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 100%);
+        }
+        
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .store-card {
+            border-radius: 25px;
+            overflow: hidden;
+        }
+        
+        .store-card-inner {
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .store-card.store .store-card-inner {
+            background: linear-gradient(180deg, #1a1a4a 0%, #0a0a2a 100%);
+        }
+        
+        .store-card.achievements .store-card-inner {
+            background: linear-gradient(180deg, #2a1a4a 0%, #1a0a2a 100%);
+        }
+        
+        .store-card.inventory .store-card-inner {
+            background: linear-gradient(180deg, #1a2a4a 0%, #0a1a2a 100%);
+        }
+        
+        .store-icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+        }
+        
+        .store-card h4 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .store-card p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 25px;
+        }
+        
+        .store-items {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .store-item {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* ========== SECTION 10: FEATURE WALL ========== */
+        #features {
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .feature-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .feature-tile {
+            border-radius: 20px;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s;
+        }
+        
+        .feature-tile:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-tile h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature-tile p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* ========== SECTION 11: SCREEN GALLERY ========== */
+        #gallery {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 100%);
+            padding-bottom: 100px;
+        }
+        
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .gallery-filter {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .gallery-filter:hover, .gallery-filter.active {
+            background: linear-gradient(135deg, var(--femboy-primary), var(--girl-primary));
+            border-color: transparent;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            aspect-ratio: 9/16;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        
+        .gallery-item-inner {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .gallery-item-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .gallery-item h5 {
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .gallery-item span {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .gallery-item.boy { background: linear-gradient(180deg, #1a1a4a 0%, #0a0a2a 100%); }
+        .gallery-item.girl { background: linear-gradient(180deg, #3a1a3a 0%, #1a0a1a 100%); }
+        .gallery-item.femboy { background: linear-gradient(180deg, #2a1a4a 0%, #0a0a1a 100%); }
+        .gallery-item.shared { background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%); }
+        
+        /* ========== SECTION 12: INTERACTIVE PREVIEW ========== */
+        #interactive {
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .interactive-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .phone-mockup {
+            width: 320px;
+            height: 650px;
+            border-radius: 40px;
+            background: #000;
+            padding: 15px;
+            margin: 0 auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        
+        .preview-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 20px 20px;
+            background: linear-gradient(180deg, #1a1a3e 0%, #0a0a1a 100%);
+        }
+        
+        .preview-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .preview-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .preview-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .preview-nav-btn {
+            padding: 8px 16px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .preview-nav-btn:hover, .preview-nav-btn.active {
+            background: var(--femboy-primary);
+        }
+        
+        .preview-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .preview-screen-display {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .preview-screen-name {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .preview-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .preview-control {
+            padding: 10px 18px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .preview-control:hover {
+            background: var(--boy-primary);
+            transform: scale(1.05);
+        }
+        
+        .interactive-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+            align-items: start;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 900px) {
+            .interactive-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .interactive-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .interactive-info p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .interactive-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .interactive-feature {
+            padding: 25px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .interactive-feature-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .interactive-feature h5 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .interactive-feature p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* ========== CTA SECTION ========== */
+        #cta {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 50%, #0a0a1a 100%);
+            text-align: center;
+            padding: 150px 40px;
+        }
+        
+        .cta-title {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .cta-btn-primary {
+            background: linear-gradient(135deg, var(--femboy-primary), var(--girl-primary));
+            color: white;
+        }
+        
+        .cta-btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(168,85,247,0.5);
+        }
+        
+        /* ========== FOOTER ========== */
+        footer {
+            background: #050510;
+            padding: 80px 40px 40px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover { color: white; }
+        
+        .footer-copy {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+        
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--boy-primary), var(--girl-primary), var(--femboy-primary));
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+        
+        /* Parallax Helper */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .hero-characters { gap: 20px; }
+            .hero-character { width: 100px; height: 150px; }
+            .nav-links { display: none; }
+            section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <svg class="loading-logo" viewBox="0 0 100 100">
+            <defs>
+                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#6C63FF"/>
+                    <stop offset="50%" style="stop-color:#FF6B9D"/>
+                    <stop offset="100%" style="stop-color:#A855F7"/>
+                </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logoGrad)" stroke-width="3"/>
+            <text x="50" y="58" text-anchor="middle" fill="url(#logoGrad)" font-size="30" font-weight="bold">H</text>
+        </svg>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+    
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">HOXBOX</div>
+        <div class="nav-links">
+            <a href="#splash">Splash</a>
+            <a href="#worlds">Worlds</a>
+            <a href="#journey">Journey</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#interactive">Preview</a>
+        </div>
+        <button class="nav-cta" onclick="scrollToSection('cta')">Download App</button>
+    </nav>
+    
+    <!-- ========== SECTION 1: CINEMATIC HERO ========== -->
+    <section id="hero">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">The Ultimate Anime Streaming Experience</p>
+            <h1 class="hero-title">
+                <span>ENTER THE</span>
+                <span>HOXBOX UNIVERSE</span>
+            </h1>
+            <p class="hero-subtitle">Three worlds. Infinite stories. One app. Experience anime like never before with Boy, Girl, and Femboy universes.</p>
+            <div class="hero-cta-group">
+                <button class="hero-cta hero-cta-primary" onclick="scrollToSection('cta')">Download Now</button>
+                <button class="hero-cta hero-cta-secondary" onclick="scrollToSection('journey')">Explore Worlds</button>
+            </div>
+            <div class="hero-characters">
+                <div class="hero-character boy">
+                    <div class="hero-character-bg"></div>
+                    <div class="hero-character-icon">🧑</div>
+                    <div class="hero-character-label">Boy Universe</div>
+                </div>
+                <div class="hero-character girl">
+                    <div class="hero-character-bg"></div>
+                    <div class="hero-character-icon">👩</div>
+                    <div class="hero-character-label">Girl Universe</div>
+                </div>
+                <div class="hero-character femboy">
+                    <div class="hero-character-bg"></div>
+                    <div class="hero-character-icon">✨</div>
+                    <div class="hero-character-label">Femboy Universe</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 2: SPLASH EXPERIENCE ========== -->
+    <section id="splash">
+        <h2 class="section-title">Original Splash Experience</h2>
+        <div class="splash-showcase">
+            <div class="splash-phase">
+                <div class="splash-screen boy">
+                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;">
+                        <div style="font-size:60px;margin-bottom:20px;">🌊</div>
+                        <div style="font-size:1.5rem;font-weight:700;margin-bottom:10px;">HOXBOX</div>
+                        <div style="font-size:0.9rem;color:rgba(255,255,255,0.6);">Boy Universe</div>
+                        <div style="margin-top:30px;width:60%;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;">
+                            <div style="width:100%;height:100%;background:var(--boy-primary);border-radius:2px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="splash-content">
+                    <h3>Phase 1: Initial Load</h3>
+                    <p>The journey begins with our signature splash screen. Watch as the Boy Universe theme comes to life with ocean waves and heroic energy.</p>
+                    <div class="splash-timeline">
+                        <div class="splash-timeline-item">
+                            <span>Duration</span>
+                            <strong>2.5s</strong>
+                        </div>
+                        <div class="splash-timeline-item">
+                            <span>Animation</span>
+                            <strong>Wave Effect</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="splash-phase">
+                <div class="splash-screen girl">
+                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;">
+                        <div style="font-size:60px;margin-bottom:20px;">🌸</div>
+                        <div style="font-size:1.5rem;font-weight:700;margin-bottom:10px;">HOXBOX</div>
+                        <div style="font-size:0.9rem;color:rgba(255,255,255,0.6);">Girl Universe</div>
+                        <div style="margin-top:30px;width:60%;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;">
+                            <div style="width:80%;height:100%;background:var(--girl-primary);border-radius:2px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="splash-content">
+                    <h3>Phase 2: Theme Reveal</h3>
+                    <p>Sakura petals fall as the Girl Universe theme blooms. Each splash is uniquely crafted to represent its universe's soul.</p>
+                    <div class="splash-timeline">
+                        <div class="splash-timeline-item">
+                            <span>Duration</span>
+                            <strong>2.5s</strong>
+                        </div>
+                        <div class="splash-timeline-item">
+                            <span>Animation</span>
+                            <strong>Sakura Fall</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="splash-phase">
+                <div class="splash-screen femboy">
+                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;">
+                        <div style="font-size:60px;margin-bottom:20px;">🌈</div>
+                        <div style="font-size:1.5rem;font-weight:700;margin-bottom:10px;">HOXBOX</div>
+                        <div style="font-size:0.9rem;color:rgba(255,255,255,0.6);">Femboy Universe</div>
+                        <div style="margin-top:30px;width:60%;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;">
+                            <div style="width:60%;height:100%;background:var(--femboy-primary);border-radius:2px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="splash-content">
+                    <h3>Phase 3: Neon Dreams</h3>
+                    <p>Neon lights pulse through the Femboy Universe. A cyberpunk-inspired splash that captures the vibrant energy of this world.</p>
+                    <div class="splash-timeline">
+                        <div class="splash-timeline-item">
+                            <span>Duration</span>
+                            <strong>2.5s</strong>
+                        </div>
+                        <div class="splash-timeline-item">
+                            <span>Animation</span>
+                            <strong>Neon Pulse</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 3: WORLD SELECTION ========== -->
+    <section id="worlds">
+        <h2 class="section-title">Choose Your Universe</h2>
+        <div class="world-cards">
+            <div class="world-card boy" onclick="selectWorld('boy')">
+                <div class="world-card-content">
+                    <div class="world-card-icon">🧑</div>
+                    <h3>Boy Universe</h3>
+                    <p>Heroic adventures, action-packed stories, and epic journeys await in the Boy Universe.</p>
+                    <div class="world-card-states">
+                        <span class="state-badge">Epic</span>
+                        <span class="state-badge">Action</span>
+                        <span class="state-badge">Heroic</span>
+                    </div>
+                </div>
+            </div>
+            <div class="world-card girl" onclick="selectWorld('girl')">
+                <div class="world-card-content">
+                    <div class="world-card-icon">👩</div>
+                    <h3>Girl Universe</h3>
+                    <p>Romance, drama, and heartwarming tales unfold in the beautiful Girl Universe.</p>
+                    <div class="world-card-states">
+                        <span class="state-badge">Romance</span>
+                        <span class="state-badge">Drama</span>
+                        <span class="state-badge">Heartfelt</span>
+                    </div>
+                </div>
+            </div>
+            <div class="world-card femboy" onclick="selectWorld('femboy')">
+                <div class="world-card-content">
+                    <div class="world-card-icon">✨</div>
+                    <h3>Femboy Universe</h3>
+                    <p>Neon dreams, vibrant stories, and colorful adventures in the Femboy Universe.</p>
+                    <div class="world-card-states">
+                        <span class="state-badge">Neon</span>
+                        <span class="state-badge">Vibrant</span>
+                        <span class="state-badge">Colorful</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 4: BOY UNIVERSE JOURNEY ========== -->
+    <section id="boy-journey" class="universe-journey" style="background:linear-gradient(180deg,#0a0a1a 0%,#1a1a4a 50%,#0a0a1a 100%);">
+        <div class="journey-header boy">
+            <h2>Boy Universe Journey</h2>
+            <p style="color:rgba(255,255,255,0.6);font-size:1.2rem;">Every screen. Every transition. Every moment.</p>
+        </div>
+        <div class="journey-screens">
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🌊</div>
+                    <h4>Splash Screen</h4>
+                    <p>Ocean waves animation</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🔐</div>
+                    <h4>Login Screen</h4>
+                    <p>Hero-themed auth</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">📝</div>
+                    <h4>Register Screen</h4>
+                    <p>Create your hero</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🏠</div>
+                    <h4>Home Screen</h4>
+                    <p>Epic content grid</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🎬</div>
+                    <h4>Video Feed</h4>
+                    <p>Immersive player</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">👤</div>
+                    <h4>Profile Screen</h4>
+                    <p>Hero stats & badges</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">👛</div>
+                    <h4>Wallet Screen</h4>
+                    <p>Coin management</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🛒</div>
+                    <h4>Store Screen</h4>
+                    <p>Premium items</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🔔</div>
+                    <h4>Notifications</h4>
+                    <p>Achievement alerts</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🏆</div>
+                    <h4>Achievements</h4>
+                    <p>Unlock rewards</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">⚙️</div>
+                    <h4>Settings</h4>
+                    <p>Customize experience</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen boy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🚪</div>
+                    <h4>Logout</h4>
+                    <p>Exit universe</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 5: GIRL UNIVERSE JOURNEY ========== -->
+    <section id="girl-journey" class="universe-journey" style="background:linear-gradient(180deg,#1a0a2a 0%,#3a1a3a 50%,#1a0a2a 100%);">
+        <div class="journey-header girl">
+            <h2>Girl Universe Journey</h2>
+            <p style="color:rgba(255,255,255,0.6);font-size:1.2rem;">Elegance in every frame. Beauty in every transition.</p>
+        </div>
+        <div class="journey-screens">
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🌸</div>
+                    <h4>Splash Screen</h4>
+                    <p>Sakura bloom effect</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">💕</div>
+                    <h4>Login Screen</h4>
+                    <p>Romantic themed auth</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">✨</div>
+                    <h4>Register Screen</h4>
+                    <p>Create your story</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🏠</div>
+                    <h4>Home Screen</h4>
+                    <p>Curated content</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🎬</div>
+                    <h4>Video Feed</h4>
+                    <p>Drama experience</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">👤</div>
+                    <h4>Profile Screen</h4>
+                    <p>Beauty stats</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">👛</div>
+                    <h4>Wallet Screen</h4>
+                    <p>Coin elegance</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🛒</div>
+                    <h4>Store Screen</h4>
+                    <p>Premium cosmetics</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🔔</div>
+                    <h4>Notifications</h4>
+                    <p>Drama alerts</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🏆</div>
+                    <h4>Achievements</h4>
+                    <p>Heart rewards</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">⚙️</div>
+                    <h4>Settings</h4>
+                    <p>Personalize</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen girl">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🚪</div>
+                    <h4>Logout</h4>
+                    <p>Exit gracefully</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 6: FEMBOY UNIVERSE JOURNEY ========== -->
+    <section id="femboy-journey" class="universe-journey" style="background:linear-gradient(180deg,#0a0a1a 0%,#2a1a4a 50%,#0a0a1a 100%);">
+        <div class="journey-header femboy">
+            <h2>Femboy Universe Journey</h2>
+            <p style="color:rgba(255,255,255,0.6);font-size:1.2rem;">Neon dreams. Cyber vibes. Endless possibilities.</p>
+        </div>
+        <div class="journey-screens">
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🌈</div>
+                    <h4>Splash Screen</h4>
+                    <p>Neon pulse effect</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🔐</div>
+                    <h4>Login Screen</h4>
+                    <p>Cyber auth</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">📝</div>
+                    <h4>Register Screen</h4>
+                    <p>Create identity</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🏠</div>
+                    <h4>Home Screen</h4>
+                    <p>Neon grid</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🎬</div>
+                    <h4>Video Feed</h4>
+                    <p>Immersive player</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">👤</div>
+                    <h4>Profile Screen</h4>
+                    <p>Cyber stats</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">👛</div>
+                    <h4>Wallet Screen</h4>
+                    <p>Neon coins</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🛒</div>
+                    <h4>Store Screen</h4>
+                    <p>Premium neon items</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🔔</div>
+                    <h4>Notifications</h4>
+                    <p>Neon alerts</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🏆</div>
+                    <h4>Achievements</h4>
+                    <p>Neon rewards</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">⚙️</div>
+                    <h4>Settings</h4>
+                    <p>Customize</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-screen femboy">
+                <div class="journey-screen-inner">
+                    <div class="journey-screen-icon">🚪</div>
+                    <h4>Logout</h4>
+                    <p>Exit neon</p>
+                    <div class="screen-states">
+                        <span class="state-dot static"></span>
+                        <span class="state-dot animated"></span>
+                        <span class="state-dot interactive"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 7: VIDEO EXPERIENCE ========== -->
+    <section id="video">
+        <h2 class="section-title">Video Experience</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-card-inner">
+                    <div class="video-card-icon">🎬</div>
+                    <h4>Immersive Player</h4>
+                    <p>Full-screen anime experience with no distractions</p>
+                    <div class="video-features">
+                        <span class="video-feature">Auto-play</span>
+                        <span class="video-feature">HD Quality</span>
+                        <span class="video-feature">Subtitles</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-card-inner">
+                    <div class="video-card-icon">▶️</div>
+                    <h4>Episode Navigation</h4>
+                    <p>Smooth transitions between episodes</p>
+                    <div class="video-features">
+                        <span class="video-feature">Next Episode</span>
+                        <span class="video-feature">Skip Intro</span>
+                        <span class="video-feature">Bookmarks</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-card-inner">
+                    <div class="video-card-icon">📺</div>
+                    <h4>Vertical Feed</h4>
+                    <p>Swipe through content effortlessly</p>
+                    <div class="video-features">
+                        <span class="video-feature">Swipe Gestures</span>
+                        <span class="video-feature">Preview</span>
+                        <span class="video-feature">Share</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-card-inner">
+                    <div class="video-card-icon">🔄</div>
+                    <h4>Ad Transitions</h4>
+                    <p>Seamless ad integration that respects your time</p>
+                    <div class="video-features">
+                        <span class="video-feature">Skip Timer</span>
+                        <span class="video-feature">Rewarded Ads</span>
+                        <span class="video-feature">Non-intrusive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 8: ANIMATION SHOWCASE ========== -->
+    <section id="animations">
+        <h2 class="section-title">Premium Animations</h2>
+        <div class="animation-grid">
+            <div class="animation-demo">
+                <div class="animation-preview">
+                    <button class="anim-button boy">Hover Me</button>
+                </div>
+                <h4>Button Animations</h4>
+                <p>Spring physics on every interaction</p>
+            </div>
+            <div class="animation-demo">
+                <div class="animation-preview">
+                    <div class="anim-card boy">🎬</div>
+                </div>
+                <h4>Card Animations</h4>
+                <p>Elegant scale and shadow transitions</p>
+            </div>
+            <div class="animation-demo">
+                <div class="animation-preview">
+                    <div class="anim-particles">
+                        <div class="anim-particle"></div>
+                        <div class="anim-particle"></div>
+                        <div class="anim-particle"></div>
+                    </div>
+                </div>
+                <h4>Particle Effects</h4>
+                <p>Cascade animations on achievements</p>
+            </div>
+            <div class="animation-demo">
+                <div class="animation-preview">
+                    <div class="anim-reward">🎉</div>
+                </div>
+                <h4>Reward Celebrations</h4>
+                <p>Explosive confetti on unlock</p>
+            </div>
+            <div class="animation-demo">
+                <div class="animation-preview">
+                    <button class="anim-button girl">Tap Here</button>
+                </div>
+                <h4>Button Animations</h4>
+                <p>Gentle bounce on girl universe</p>
+            </div>
+            <div class="animation-demo">
+                <div class="animation-preview">
+                    <button class="anim-button femboy">Click Me</button>
+                </div>
+                <h4>Button Animations</h4>
+                <p>Neon glow on femboy universe</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 9: STORE & ACHIEVEMENTS ========== -->
+    <section id="store">
+        <h2 class="section-title">Store & Achievements</h2>
+        <div class="store-grid">
+            <div class="store-card store">
+                <div class="store-card-inner">
+                    <div class="store-icon">🛒</div>
+                    <h4>Store Experience</h4>
+                    <p>Browse premium items, cosmetics, and exclusive content</p>
+                    <div class="store-items">
+                        <div class="store-item">👑</div>
+                        <div class="store-item">💎</div>
+                        <div class="store-item">⭐</div>
+                        <div class="store-item">🔥</div>
+                    </div>
+                </div>
+            </div>
+            <div class="store-card achievements">
+                <div class="store-card-inner">
+                    <div class="store-icon">🏆</div>
+                    <h4>Achievements</h4>
+                    <p>Unlock badges, level up, and claim rewards</p>
+                    <div class="store-items">
+                        <div class="store-item">🎖️</div>
+                        <div class="store-item">🏅</div>
+                        <div class="store-item">🎗️</div>
+                        <div class="store-item">🏆</div>
+                    </div>
+                </div>
+            </div>
+            <div class="store-card inventory">
+                <div class="store-card-inner">
+                    <div class="store-icon">📦</div>
+                    <h4>Inventory System</h4>
+                    <p>Manage your collection of items and rewards</p>
+                    <div class="store-items">
+                        <div class="store-item">🎁</div>
+                        <div class="store-item">💰</div>
+                        <div class="store-item">💫</div>
+                        <div class="store-item">✨</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 10: FEATURE WALL ========== -->
+    <section id="features">
+        <h2 class="section-title">Complete Feature Set</h2>
+        <div class="feature-wall">
+            <div class="feature-tile">
+                <div class="feature-icon">👛</div>
+                <h4>Wallet System</h4>
+                <p>Full coin management with transactions</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🛒</div>
+                <h4>Store System</h4>
+                <p>Premium items and cosmetics</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">📦</div>
+                <h4>Inventory</h4>
+                <p>Track all owned items</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🏆</div>
+                <h4>Achievements</h4>
+                <p>Unlock rewards and badges</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🎯</div>
+                <h4>Missions</h4>
+                <p>Daily tasks and challenges</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">📊</div>
+                <h4>XP System</h4>
+                <p>Level progression tracking</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🔔</div>
+                <h4>Notifications</h4>
+                <p>Real-time updates and alerts</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🌍</div>
+                <h4>Multi-language</h4>
+                <p>Support for global audiences</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">♿</div>
+                <h4>Accessibility</h4>
+                <p>WCAG compliant design</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🎬</div>
+                <h4>Video Player</h4>
+                <p>Immersive playback experience</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🌌</div>
+                <h4>Universe System</h4>
+                <p>Three unique worlds</p>
+            </div>
+            <div class="feature-tile">
+                <div class="feature-icon">🛡️</div>
+                <h4>Anti-Fraud</h4>
+                <p>Security and protection</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== SECTION 11: SCREEN GALLERY ========== -->
+    <section id="gallery">
+        <h2 class="section-title">Screen Gallery</h2>
+        <div class="gallery-filters">
+            <button class="gallery-filter active" onclick="filterGallery('all')">All Screens</button>
+            <button class="gallery-filter" onclick="filterGallery('boy')">Boy Universe</button>
+            <button class="gallery-filter" onclick="filterGallery('girl')">Girl Universe</button>
+            <button class="gallery-filter" onclick="filterGallery('femboy')">Femboy Universe</button>
+            <button class="gallery-filter" onclick="filterGallery('shared')">Shared</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Boy Universe Screens -->
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🌊</div><h5>Boy Splash</h5><span>12 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🔐</div><h5>Boy Login</h5><span>8 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">📝</div><h5>Boy Register</h5><span>6 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🏠</div><h5>Boy Home</h5><span>15 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🎬</div><h5>Boy Video</h5><span>12 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">👤</div><h5>Boy Profile</h5><span>10 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">👛</div><h5>Boy Wallet</h5><span>8 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🛒</div><h5>Boy Store</h5><span>14 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🔔</div><h5>Boy Notifications</h5><span>6 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🏆</div><h5>Boy Achievements</h5><span>9 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">⚙️</div><h5>Boy Settings</h5><span>7 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🗑️</div><h5>Boy Delete Account</h5><span>4 states</span></div></div>
+            <div class="gallery-item boy" data-type="boy"><div class="gallery-item-inner"><div class="gallery-item-icon">🚪</div><h5>Boy Logout</h5><span>3 states</span></div></div>
+            
+            <!-- Girl Universe Screens -->
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🌸</div><h5>Girl Splash</h5><span>12 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">💕</div><h5>Girl Login</h5><span>8 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">✨</div><h5>Girl Register</h5><span>6 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🏠</div><h5>Girl Home</h5><span>15 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🎬</div><h5>Girl Video</h5><span>12 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">👤</div><h5>Girl Profile</h5><span>10 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">👛</div><h5>Girl Wallet</h5><span>8 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🛒</div><h5>Girl Store</h5><span>14 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🔔</div><h5>Girl Notifications</h5><span>6 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🏆</div><h5>Girl Achievements</h5><span>9 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">⚙️</div><h5>Girl Settings</h5><span>7 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🗑️</div><h5>Girl Delete Account</h5><span>4 states</span></div></div>
+            <div class="gallery-item girl" data-type="girl"><div class="gallery-item-inner"><div class="gallery-item-icon">🚪</div><h5>Girl Logout</h5><span>3 states</span></div></div>
+            
+            <!-- Femboy Universe Screens -->
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🌈</div><h5>Femboy Splash</h5><span>12 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🔐</div><h5>Femboy Login</h5><span>8 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">📝</div><h5>Femboy Register</h5><span>6 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🏠</div><h5>Femboy Home</h5><span>15 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🎬</div><h5>Femboy Video</h5><span>12 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">👤</div><h5>Femboy Profile</h5><span>10 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">👛</div><h5>Femboy Wallet</h5><span>8 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🛒</div><h5>Femboy Store</h5><span>14 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🔔</div><h5>Femboy Notifications</h5><span>6 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🏆</div><h5>Femboy Achievements</h5><span>9 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">⚙️</div><h5>Femboy Settings</h5><span>7 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🗑️</div><h5>Femboy Delete Account</h5><span>4 states</span></div></div>
+            <div class="gallery-item femboy" data-type="femboy"><div class="gallery-item-inner"><div class="gallery-item-icon">🚪</div><h5>Femboy Logout</h5><span>3 states</span></div></div>
+            
+            <!-- Shared Screens -->
+            <div class="gallery-item shared" data-type="shared"><div class="gallery-item-inner"><div class="gallery-item-icon">🎬</div><h5>Video Player</h5><span>20 states</span></div></div>
+            <div class="gallery-item shared" data-type="shared"><div class="gallery-item-inner"><div class="gallery-item-icon">🔔</div><h5>Notifications Center</h5><span>8 states</span></div></div>
+            <div class="gallery-item shared" data-type="shared"><div class="gallery-item-inner"><div class="gallery-item-icon">🌍</div><h5>Language Selector</h5><span>5 states</span></div></div>
+            <div class="gallery-item shared" data-type="shared"><div class="gallery-item-inner"><div class="gallery-item-icon">♿</div><h5>Accessibility</h5><span>4 states</span></div></div>
+            <div class="gallery-item shared" data-type="shared"><div class="gallery-item-inner"><div class="gallery-item-icon">🛡️</div><h5>Security Settings</h5><span>6 states</span></div></div>
+            <div class="gallery-item shared" data-type="shared"><div class="gallery-item-inner"><div class="gallery-item-icon">📱</div><h5>App Info</h5><span>3 states</span></div></div>
+        </div>
+        <p style="text-align:center;margin-top:40px;color:rgba(255,255,255,0.5);">Showing <strong id="galleryCount">54</strong> screens across all universes</p>
+    </section>
+    
+    <!-- ========== SECTION 12: INTERACTIVE PREVIEW ========== -->
+    <section id="interactive">
+        <h2 class="section-title">Interactive App Preview</h2>
+        <div class="interactive-container">
+            <div class="interactive-layout">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="preview-content" id="previewContent">
+                            <div class="preview-header">
+                                <h3 id="previewTitle">Femboy Universe</h3>
+                            </div>
+                            <div class="preview-nav">
+                                <button class="preview-nav-btn active" onclick="switchUniverse('femboy')">Femboy</button>
+                                <button class="preview-nav-btn" onclick="switchUniverse('boy')">Boy</button>
+                                <button class="preview-nav-btn" onclick="switchUniverse('girl')">Girl</button>
+                            </div>
+                            <div class="preview-body">
+                                <div class="preview-screen-display" id="previewIcon">🏠</div>
+                                <div class="preview-screen-name" id="previewScreenName">Home Screen</div>
+                                <div class="preview-controls" id="previewControls">
+                                    <button class="preview-control" onclick="previewScreen('splash')">Splash</button>
+                                    <button class="preview-control" onclick="previewScreen('login')">Login</button>
+                                    <button class="preview-control" onclick="previewScreen('home')">Home</button>
+                                    <button class="preview-control" onclick="previewScreen('video')">Video</button>
+                                    <button class="preview-control" onclick="previewScreen('profile')">Profile</button>
+                                    <button class="preview-control" onclick="previewScreen('store')">Store</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="interactive-info">
+                    <h3>Experience Without Downloading</h3>
+                    <p>Navigate through screens, switch universes, trigger animations, and preview the full HOXBOX experience directly in your browser.</p>
+                    <div class="interactive-features">
+                        <div class="interactive-feature">
+                            <div class="interactive-feature-icon">🧭</div>
+                            <h5>Screen Navigation</h5>
+                            <p>Browse all screens without app</p>
+                        </div>
+                        <div class="interactive-feature">
+                            <div class="interactive-feature-icon">🌌</div>
+                            <h5>Universe Switching</h5>
+                            <p>Experience all three worlds</p>
+                        </div>
+                        <div class="interactive-feature">
+                            <div class="interactive-feature-icon">✨</div>
+                            <h5>Animation Preview</h5>
+                            <p>See all transitions in action</p>
+                        </div>
+                        <div class="interactive-feature">
+                            <div class="interactive-feature-icon">🎨</div>
+                            <h5>Theme Switching</h5>
+                            <p>Preview different styles</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== CTA SECTION ========== -->
+    <section id="cta">
+        <h2 class="cta-title">Ready to Enter the Universe?</h2>
+        <p class="cta-subtitle">Download HOXBOX now and experience anime like never before</p>
+        <div class="cta-buttons">
+            <button class="cta-btn cta-btn-primary">Download for Android</button>
+            <button class="cta-btn cta-btn-secondary">Download for iOS</button>
+        </div>
+    </section>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-logo">HOXBOX</div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Support</a>
+        </div>
+        <p class="footer-copy">© 2026 HOXBOX. All rights reserved. The ultimate anime streaming experience.</p>
+    </footer>
+    
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵</button>
+    
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 2000);
+        });
+        
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+        
+        // Hero Particles
+        function createParticles() {
+            const container = document.getElementById('heroParticles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+        
+        // Scroll to Section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // World Selection
+        function selectWorld(world) {
+            const sectionId = world + '-journey';
+            scrollToSection(sectionId);
+        }
+        
+        // Gallery Filter
+        function filterGallery(type) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            let count = 0;
+            items.forEach(item => {
+                if (type === 'all' || item.dataset.type === type) {
+                    item.style.display = 'flex';
+                    count++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('galleryCount').textContent = count;
+        }
+        
+        // Interactive Preview
+        const universeData = {
+            femboy: {
+                title: 'Femboy Universe',
+                color: '#A855F7',
+                screens: {
+                    splash: { icon: '🌈', name: 'Neon Splash' },
+                    login: { icon: '🔐', name: 'Cyber Login' },
+                    home: { icon: '🏠', name: 'Neon Home' },
+                    video: { icon: '🎬', name: 'Immersive Player' },
+                    profile: { icon: '👤', name: 'Cyber Profile' },
+                    store: { icon: '🛒', name: 'Neon Store' }
+                }
+            },
+            boy: {
+                title: 'Boy Universe',
+                color: '#6C63FF',
+                screens: {
+                    splash: { icon: '🌊', name: 'Wave Splash' },
+                    login: { icon: '🔐', name: 'Hero Login' },
+                    home: { icon: '🏠', name: 'Epic Home' },
+                    video: { icon: '🎬', name: 'Action Player' },
+                    profile: { icon: '👤', name: 'Hero Profile' },
+                    store: { icon: '🛒', name: 'Hero Store' }
+                }
+            },
+            girl: {
+                title: 'Girl Universe',
+                color: '#FF6B9D',
+                screens: {
+                    splash: { icon: '🌸', name: 'Sakura Splash' },
+                    login: { icon: '💕', name: 'Romance Login' },
+                    home: { icon: '🏠', name: 'Heart Home' },
+                    video: { icon: '🎬', name: 'Drama Player' },
+                    profile: { icon: '👤', name: 'Beauty Profile' },
+                    store: { icon: '🛒', name: 'Elegant Store' }
+                }
+            }
+        };
+        
+        let currentUniverse = 'femboy';
+        
+        function switchUniverse(universe) {
+            currentUniverse = universe;
+            const data = universeData[universe];
+            document.getElementById('previewTitle').textContent = data.title;
+            document.getElementById('previewTitle').style.color = data.color;
+            
+            // Update nav buttons
+            document.querySelectorAll('.preview-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === universe) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            previewScreen('home');
+        }
+        
+        function previewScreen(screen) {
+            const data = universeData[currentUniverse];
+            const screenData = data.screens[screen];
+            
+            const icon = document.getElementById('previewIcon');
+            icon.textContent = screenData.icon;
+            icon.style.animation = 'none';
+            icon.offsetHeight; // Trigger reflow
+            icon.style.animation = 'bounce 1s ease';
+            
+            document.getElementById('previewScreenName').textContent = screenData.name;
+        }
+        
+        // Music Toggle (simulated)
+        let musicPlaying = false;
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            const btn = document.getElementById('musicToggle');
+            if (musicPlaying) {
+                btn.classList.add('playing');
+                btn.textContent = '🔊';
+            } else {
+                btn.classList.remove('playing');
+                btn.textContent = '🎵';
+            }
+        }
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
