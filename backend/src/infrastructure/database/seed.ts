@@ -10,6 +10,17 @@ const db = drizzle(pool, { schema });
 async function seed() {
   console.log("🌱 Seeding database...");
 
+  // ─── Clear existing data (order matters due to FK constraints) ──────────────
+  await db.delete(schema.watchHistory);
+  await db.delete(schema.notifications);
+  await db.delete(schema.auditLogs);
+  await db.delete(schema.transactions);
+  await db.delete(schema.subscriptions);
+  await db.delete(schema.episodes);
+  await db.delete(schema.series);
+  await db.delete(schema.users);
+  console.log("  🗑️  Cleared existing data");
+
   // ─── Users ─────────────────────────────────────────────────────────────────
   const passwordHash = await bcrypt.hash("Password123!", 10);
 
@@ -125,6 +136,7 @@ async function seed() {
   const episodeRows: (typeof schema.episodes.$inferInsert)[] = [];
 
   const shadowEps = ["The Awakening", "First Trial", "Hidden Depths", "Rivals"];
+  const shadowDates = ["2024-01-15", "2024-01-22", "2024-01-29", "2024-02-05"];
   shadowEps.forEach((title, i) => {
     episodeRows.push({
       seriesId: series1.id,
@@ -138,11 +150,12 @@ async function seed() {
       adRequired: i !== 0,
       views: Math.floor(Math.random() * 20000) + 5000,
       status: "active",
-      publishedAt: new Date(`2024-01-${15 + i * 7}`),
+      publishedAt: new Date(shadowDates[i]),
     });
   });
 
   const neonEps = ["Connection", "Static", "Firewall"];
+  const neonDates = ["2024-03-01", "2024-03-08", "2024-03-15"];
   neonEps.forEach((title, i) => {
     episodeRows.push({
       seriesId: series2.id,
@@ -156,7 +169,7 @@ async function seed() {
       adRequired: false,
       views: Math.floor(Math.random() * 15000) + 3000,
       status: "active",
-      publishedAt: new Date(`2024-03-${1 + i * 7}`),
+      publishedAt: new Date(neonDates[i]),
     });
   });
 

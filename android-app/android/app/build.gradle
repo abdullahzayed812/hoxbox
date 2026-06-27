@@ -20,7 +20,7 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "tv.hoxbox.app"
-    compileSdkVersion 34
+    compileSdkVersion 35
 
     defaultConfig {
         applicationId "tv.hoxbox.app"

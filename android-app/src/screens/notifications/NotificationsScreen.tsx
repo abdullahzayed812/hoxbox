@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { api } from '../../lib/api';
 import { CinematicCard } from '../../components/CinematicKit';
 
@@ -23,7 +23,7 @@ interface Notification {
 
 export const NotificationsScreen: React.FC = () => {
   const navigation = useNavigation();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -155,16 +155,16 @@ export const NotificationsScreen: React.FC = () => {
                 onLongPress={() => deleteNotification(notification.id)}
               >
                 <View style={[styles.iconContainer, { backgroundColor: world.theme.primary + '20' }]}>
-
-                <Text style={styles.icon}>{notification.icon}</Text>
-              </View>
-              <View style={styles.contentContainer}>
-                <Text style={[styles.notificationTitle, !notification.isRead && styles.unreadTitle]}>{notification.title}</Text>
-                <Text style={styles.notificationBody} numberOfLines={2}>{notification.body}</Text>
-                <Text style={styles.notificationTime}>{notification.time}</Text>
-              </View>
-              {!notification.isRead && <View style={[styles.unreadDot, { backgroundColor: world.theme.primary }]} />}
-            </TouchableOpacity>
+                  <Text style={styles.icon}>{notification.icon}</Text>
+                </View>
+                <View style={styles.contentContainer}>
+                  <Text style={[styles.notificationTitle, !notification.isRead && styles.unreadTitle]}>{notification.title}</Text>
+                  <Text style={styles.notificationBody} numberOfLines={2}>{notification.body}</Text>
+                  <Text style={styles.notificationTime}>{notification.time}</Text>
+                </View>
+                {!notification.isRead && <View style={[styles.unreadDot, { backgroundColor: world.theme.primary }]} />}
+              </TouchableOpacity>
+            </CinematicCard>
           ))
         )}
       </ScrollView>

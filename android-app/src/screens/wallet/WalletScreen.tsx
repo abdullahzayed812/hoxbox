@@ -7,7 +7,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { useAuthStore } from '../../stores/authStore';
 import { api } from '../../lib/api';
 import { CinematicCard } from '../../components/CinematicKit';
@@ -37,7 +37,7 @@ interface ApiResponse<T> {
 
 export const WalletScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
   const { token } = useAuthStore();
   
   const [balance, setBalance] = useState(0);

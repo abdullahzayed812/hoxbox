@@ -47,6 +47,8 @@ export function HomeScreen() {
           style={styles.heroCta}
           textStyle={styles.heroBtnText}
         />
+      </CinematicCard>
+
       <View style={styles.section}>
         <CinematicSection title="Continue Watching" subtitle="Resume your premium journey where you left off." />
         {isLoading ? <ActivityIndicator color={accent} style={{ margin: 20 }} /> : (

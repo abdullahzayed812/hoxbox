@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { useAuthStore } from '../../stores/authStore';
 import { api } from '../../lib/api';
 import { CinematicCard } from '../../components/CinematicKit';
@@ -94,7 +94,7 @@ function getEndOfDay(): string {
 
 export const QuestBoardScreen: React.FC = () => {
   const navigation = useNavigation();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
   const { token } = useAuthStore();
   
   const [quests, setQuests] = useState<Quest[]>([]);
@@ -182,7 +182,7 @@ export const QuestBoardScreen: React.FC = () => {
             <Text style={styles.pendingText}>In Progress</Text>
           )}
         </View>
-      </View>
+      </CinematicCard>
     );
   };
 

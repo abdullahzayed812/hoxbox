@@ -43,7 +43,7 @@ type RouteParams = {
 
 export function PlayerScreen() {
   const nav         = useNavigation<any>();
-  const route      = useRoute<RouteProp<RouteParams, "Player">>>();
+  const route      = useRoute<RouteProp<RouteParams, "Player">>();
   const queryClient = useQueryClient();
   const world      = useAuthStore((s) => s.world);
   const accent     = WORLD_COLORS[world] ?? "#E50914";

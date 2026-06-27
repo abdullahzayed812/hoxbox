@@ -788,7 +788,7 @@ export const getMotionClass = (world: WorldType, type: 'enter' | 'exit' | 'idle'
 // EXPORTS
 // ============================================
 
-export { WORLDS } from './worlds';
+export { WORLDS } from './WorldContext';
 export { WorldEffect } from './WorldEffect';
 export { WeatherSystem } from './WeatherSystem';
 export { ParticleSystem } from './ParticleSystem';

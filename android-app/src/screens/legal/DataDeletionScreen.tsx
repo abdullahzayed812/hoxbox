@@ -7,7 +7,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { useAuthStore } from '../../stores/authStore';
 import { api } from '../../lib/api';
 import { MMKV } from 'react-native-mmkv';
@@ -16,7 +16,7 @@ const storage = new MMKV({ id: 'hoxbox-auth' });
 
 export const DataDeletionScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
   const { user, logout } = useAuthStore();
 
   const [email, setEmail] = useState(user?.email || '');

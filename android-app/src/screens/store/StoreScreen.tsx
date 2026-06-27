@@ -6,8 +6,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
-import { CinematicCard, CinematicButton } from '../../components/CinematicKit';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { CinematicCard, CinematicButton } from '../../components/CinematicKit';
 
 interface StoreItem {
@@ -43,7 +42,7 @@ const STORE_ITEMS: StoreItem[] = [
 
 export const StoreScreen: React.FC = () => {
   const navigation = useNavigation();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
   const [coins, setCoins] = useState(500);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [ownedItems, setOwnedItems] = useState<string[]>(['10']);
@@ -148,7 +147,7 @@ export const StoreScreen: React.FC = () => {
                   <Text style={styles.buyButtonText}>🪙 {item.price}</Text>
                 </TouchableOpacity>
               )}
-            </View>
+            </CinematicCard>
           ))}
         </View>
       </ScrollView>

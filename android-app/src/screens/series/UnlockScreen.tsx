@@ -6,15 +6,15 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { useAuthStore } from '../../stores/authStore';
 import { api } from '../../lib/api';
 
 export const UnlockScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const { world } = useWorldEngine();
-  const { coins, deductCoins } = useAuthStore();
+  const world = useWorldTheme();
+  const { coins, deductCoins } = useAuthStore() as any;
 
   const { seriesId, seriesTitle, episodeNumber, price = 100 } = route.params || {};
 

@@ -9,12 +9,13 @@ interface AuthState {
   user:        { id: string; email: string; username: string; world: string; role: string; coins: number } | null;
   world:       string;
   initialized: boolean;
-  login:  (data: { accessToken: string; refreshToken: string; user: AuthState["user"] }) => void;
-  logout: () => void;
-  init:   () => void;
+  login:    (data: { accessToken: string; refreshToken: string; user: AuthState["user"] }) => void;
+  logout:   () => void;
+  init:     () => void;
+  setWorld: (world: string) => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   token: null, refreshToken: null, user: null, world: "classic", initialized: false,
 
   init: () => {
@@ -38,5 +39,17 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: () => {
     storage.delete("token"); storage.delete("refreshToken"); storage.delete("user");
     set({ token: null, refreshToken: null, user: null });
+  },
+
+  setWorld: (world: string) => {
+    const raw = storage.getString("user");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      parsed.world = world;
+      storage.set("user", JSON.stringify(parsed));
+    }
+    const user = get().user;
+    if (user) set({ world, user: { ...user, world } });
+    else set({ world });
   },
 }));

@@ -6,7 +6,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 
 const OPEN_SOURCE_LICENSES = [
   {
@@ -97,7 +97,7 @@ const OPEN_SOURCE_LICENSES = [
 
 export const LicensesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
 
   return (
     <View style={[styles.container, { backgroundColor: world.colors.background }]}>

@@ -8,6 +8,7 @@ module.exports = {
         "@": "./src",
         "@design": "../shared-design-system/src",
         "@brand": "../shared-brand",
+        "@shared": "../shared",
       },
     }],
     "react-native-reanimated/plugin",

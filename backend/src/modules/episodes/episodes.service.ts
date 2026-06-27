@@ -1,15 +1,18 @@
 import { eq, and } from "drizzle-orm";
+import { validate as isUuid } from "uuid";
 import { getDb } from "../../infrastructure/database/connection";
 import { episodes, watchHistory, users, transactions } from "../../infrastructure/database/schema";
 import { AppError, NotFoundError } from "../../middleware/errorHandler";
 
 export class EpisodesService {
   async findBySeriesId(seriesId: string) {
+    if (!isUuid(seriesId)) return [];
     const db = getDb();
     return db.select().from(episodes).where(eq(episodes.seriesId, seriesId)).orderBy(episodes.number);
   }
 
   async findByNumber(seriesId: string, number: number) {
+    if (!isUuid(seriesId)) throw new NotFoundError("Episode");
     const db = getDb();
     const [ep] = await db.select().from(episodes)
       .where(and(eq(episodes.seriesId, seriesId), eq(episodes.number, number))).limit(1);
@@ -18,6 +21,7 @@ export class EpisodesService {
   }
 
   async unlock(episodeId: string, userId: string, method: "coins"|"ad") {
+    if (!isUuid(episodeId)) throw new NotFoundError("Episode");
     const db = getDb();
     const [ep] = await db.select().from(episodes).where(eq(episodes.id, episodeId)).limit(1);
     if (!ep) throw new NotFoundError("Episode");
@@ -45,6 +49,7 @@ export class EpisodesService {
   }
 
   async recordWatch(episodeId: string, userId: string, progress: number) {
+    if (!isUuid(episodeId)) throw new NotFoundError("Episode");
     const db = getDb();
     const completed = progress >= 90;
 

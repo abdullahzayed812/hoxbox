@@ -6,11 +6,11 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 
 export const ContactUsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

@@ -5,7 +5,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert } from 'react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { api } from '../../lib/api';
 
 type OTPScreenParams = {
@@ -16,7 +16,7 @@ type OTPScreenParams = {
 export const OTPScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<RouteProp<{ OTPScreen: OTPScreenParams }, 'OTPScreen'>>();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
   
   const { email = '', purpose = 'register' } = route.params || {};
   const [code, setCode] = useState(['', '', '', '', '', '']);

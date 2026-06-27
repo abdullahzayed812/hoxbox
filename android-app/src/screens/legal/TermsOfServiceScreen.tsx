@@ -6,12 +6,12 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
 import { CinematicCard } from '../../components/CinematicKit';
 
 export const TermsOfServiceScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const { world } = useWorldEngine();
+  const world = useWorldTheme();
 
   const lastUpdated = 'June 14, 2026';
 

@@ -6,7 +6,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useWorldEngine } from '../../../shared/world-system';
+import { useWorldTheme } from '../../util/useWorldTheme';
+import { useAuthStore } from '../../stores/authStore';
 import { CinematicCard, CinematicButton } from '../../components/CinematicKit';
 
 interface SettingItem {
@@ -28,7 +29,9 @@ const WORLD_OPTIONS = [
 
 export const SettingsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const { world, worldType, setWorld, toggleCinematicMode, toggleSound } = useWorldEngine();
+  const world = useWorldTheme();
+  const worldType = useAuthStore(s => s.world);
+  const setWorld = useAuthStore(s => s.setWorld);
   
   const [notifications, setNotifications] = useState(true);
   const [autoPlay, setAutoPlay] = useState(true);
@@ -74,14 +77,8 @@ export const SettingsScreen: React.FC = () => {
   ];
 
   const experienceSettings: SettingItem[] = [
-    { id: '7', title: 'Cinematic Effects', subtitle: 'Vignette, glow, and more', icon: '✨', type: 'toggle', value: cinematicEffects, onPress: () => {
-      setCinematicEffects(!cinematicEffects);
-      toggleCinematicMode();
-    }},
-    { id: '8', title: 'Sound Effects', subtitle: 'UI sounds and feedback', icon: '🔊', type: 'toggle', value: soundEnabled, onPress: () => {
-      setSoundEnabled(!soundEnabled);
-      toggleSound();
-    }},
+    { id: '7', title: 'Cinematic Effects', subtitle: 'Vignette, glow, and more', icon: '✨', type: 'toggle', value: cinematicEffects, onPress: () => setCinematicEffects(!cinematicEffects) },
+    { id: '8', title: 'Sound Effects', subtitle: 'UI sounds and feedback', icon: '🔊', type: 'toggle', value: soundEnabled, onPress: () => setSoundEnabled(!soundEnabled) },
     { id: '9', title: 'Push Notifications', subtitle: 'New episodes and updates', icon: '🔔', type: 'toggle', value: notifications, onPress: () => setNotifications(!notifications) },
   ];
 
@@ -132,9 +129,12 @@ export const SettingsScreen: React.FC = () => {
   const renderSection = (title: string, items: SettingItem[]) => (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
-      <CinematicCard style={[styles.sectionContent, { borderColor: world.theme.glass }]}> 
+      <CinematicCard style={[styles.sectionContent, { borderColor: world.theme.glass }]}>
         {items.map(renderSettingItem)}
       </CinematicCard>
+    </View>
+  );
+
   return (
     <View style={[styles.container, { backgroundColor: world.colors.background }]}>
       {/* Header */}

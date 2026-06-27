@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useAuthStore } from "../stores/authStore";
 import { CinematicCard } from "../components/CinematicKit";
@@ -11,10 +11,10 @@ const WORLD_COLORS: Record<string, string> = {
   femboy: "#FF69B4",
 };
 
-const LIBRARY = [
-  { id: "l1", title: "Starry Heart", progress: "Episode 4 of 12" },
-  { id: "l2", title: "Neon Knights", progress: "Episode 2 of 10" },
-  { id: "l3", title: "Moonlight Promise", progress: "Completed" },
+const LIBRARY: Array<{ id: string | null; title: string; progress: string }> = [
+  { id: null, title: "Starry Heart", progress: "Episode 4 of 12" },
+  { id: null, title: "Neon Knights", progress: "Episode 2 of 10" },
+  { id: null, title: "Moonlight Promise", progress: "Completed" },
 ];
 
 export function LibraryScreen() {
@@ -22,16 +22,24 @@ export function LibraryScreen() {
   const world = useAuthStore(s => s.world);
   const accent = WORLD_COLORS[world] ?? "#E50914";
 
+  const handlePress = (id: string | null, title: string) => {
+    if (!id) {
+      Alert.alert("Coming Soon", `"${title}" will be available in your library soon.`);
+      return;
+    }
+    nav.navigate("Series", { id });
+  };
+
   return (
-    <View style={[styles.container, { backgroundColor: "#0a0a0a" }]}>  
+    <View style={[styles.container, { backgroundColor: "#0a0a0a" }]}>
       <View style={styles.header}>
         <Text style={styles.title}>Library</Text>
         <Text style={styles.subtitle}>Your saved series and favorites.</Text>
       </View>
       <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
         {LIBRARY.map((item) => (
-          <CinematicCard key={item.id} style={[styles.card, { borderColor: accent }]}> 
-            <TouchableOpacity onPress={() => nav.navigate("Series", { id: item.id })} style={styles.libraryTouchable}>
+          <CinematicCard key={item.title} style={[styles.card, { borderColor: accent }]}>
+            <TouchableOpacity onPress={() => handlePress(item.id, item.title)} style={styles.libraryTouchable}>
               <Text style={styles.cardTitle}>{item.title}</Text>
               <Text style={styles.cardDescription}>{item.progress}</Text>
               <Text style={[styles.cardAction, { color: accent }]}>Resume →</Text>

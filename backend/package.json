@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts",
     "migrate": "drizzle-kit push",
-    "seed": "tsx src/infrastructure/database/seed.ts"
+    "seed": "tsx --env-file=.env src/infrastructure/database/seed.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
